@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Traitements anticancéreux et chirurgie</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<meta name="theme-color" content="#1F5F7A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Onco périop">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F6F7; --surface:#FFFFFF; --ink:#13212B; --muted:#56656F; --line:#D5DEE2;
+  --accent:#1F5F7A; --accent-soft:#E2EEF3;
+  --hi:#A8322D; --hi-soft:#F6E3E1; --mid:#8A5E0C; --mid-soft:#F5ECD8; --lo:#3D6B4E; --lo-soft:#E3EFE6;
+  --stop:#A8322D; --stop2:#E7B3AE; --cyc:#1F5F7A; --res:#8A5E0C;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F171C; --surface:#16222A; --ink:#E3EAEE; --muted:#9AAAB4; --line:#2A3A44;
+    --accent:#7FB6CF; --accent-soft:#1D3340;
+    --hi:#F08A80; --hi-soft:#3A2220; --mid:#E0B25C; --mid-soft:#352B17; --lo:#8CC39F; --lo-soft:#1C3024;
+    --stop:#E0685E; --stop2:#6B3430; --cyc:#7FB6CF; --res:#E0B25C;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F171C; --surface:#16222A; --ink:#E3EAEE; --muted:#9AAAB4; --line:#2A3A44;
+  --accent:#7FB6CF; --accent-soft:#1D3340;
+  --hi:#F08A80; --hi-soft:#3A2220; --mid:#E0B25C; --mid-soft:#352B17; --lo:#8CC39F; --lo-soft:#1C3024;
+  --stop:#E0685E; --stop2:#6B3430; --cyc:#7FB6CF; --res:#E0B25C;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+header h1{font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
+header p.lede{margin:0;color:var(--muted);max-width:75ch}
+.panel{margin:18px 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.panel h2{font-size:1rem;margin:0 0 8px}
+.big{position:relative;height:46px;margin:6px 4px 26px}
+.legend{display:flex;flex-wrap:wrap;gap:12px 22px;font-size:.88rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:22px;height:10px;border-radius:2px;display:inline-block}
+details.fold>summary{cursor:pointer;font-weight:700;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"▸ ";color:var(--accent)}
+details.fold[open]>summary::before{content:"▾ "}
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px}
+.principles div{background:var(--bg);border-left:4px solid var(--accent);border-radius:6px;padding:10px 12px;font-size:.92rem}
+.principles div.warn{border-left-color:var(--hi)}
+.principles b{display:block;margin-bottom:3px}
+.controls{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:1px solid var(--line)}
+.controls input[type=search]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px;flex:1 1 260px;min-width:0}
+.controls label{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;cursor:pointer}
+.controls button{font:inherit;font-size:.88rem;color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 10px;cursor:pointer}
+.count{color:var(--muted);font-size:.88rem;margin-left:auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* class fold */
+details.cls{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+details.cls>summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;background:var(--accent-soft)}
+details.cls>summary::-webkit-details-marker{display:none}
+details.cls>summary .cn{font-size:1.08rem;font-weight:700}
+details.cls>summary .cn::before{content:"▸";display:inline-block;width:1.1em;color:var(--accent);transition:transform .15s}
+details.cls[open]>summary .cn::before{transform:rotate(90deg)}
+details.cls>summary .cc{color:var(--muted);font-size:.86rem}
+details.cls>summary .cr{flex-basis:100%;font-size:.9rem;color:var(--ink);padding-left:1.1em}
+.cdesc{padding:10px 16px 4px 34px;font-size:.92rem;color:var(--muted);max-width:95ch}
+/* drug fold */
+details.drug{border-top:1px solid var(--line)}
+details.drug>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(170px,1.3fr) minmax(120px,1fr) minmax(120px,1fr) 190px;gap:10px;align-items:center;padding:10px 16px}
+details.drug>summary::-webkit-details-marker{display:none}
+details.drug>summary:hover{background:var(--bg)}
+.sname b{font-size:.98rem}
+.sname b::before{content:"＋";display:inline-block;width:1.2em;color:var(--accent);font-weight:400}
+details.drug[open] .sname b::before{content:"－"}
+.sname small{display:block;color:var(--muted);padding-left:1.2em}
+.sstop{font-weight:700;color:var(--hi);font-size:.9rem}
+.sres{font-weight:700;color:var(--res);font-size:.9rem}
+.lbl{display:none;font-size:.72rem;font-weight:700;color:var(--muted)}
+.body{padding:4px 16px 16px 34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 22px;font-size:.9rem}
+.body h4{margin:0 0 2px;font-size:.78rem;color:var(--muted)}
+.body p{margin:0}
+.body .wide{grid-column:1/-1}
+.lit{background:var(--bg);border-radius:8px;padding:10px 12px}
+.lit ul{margin:4px 0 0;padding-left:18px}
+.lit li{margin:5px 0}
+.src{font-weight:700;color:var(--ink)}
+.bil{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:6px;padding:9px 12px}
+.bil h4{color:var(--accent)}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:999px;margin:3px 4px 0 0;white-space:nowrap}
+.b-rfr{background:var(--accent);color:var(--surface)}
+.b-reu{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+.b-rcp{background:var(--lo-soft);color:var(--lo);border:1px solid var(--lo)}
+.b-fda{background:var(--lo-soft);color:var(--lo);border:1px dashed var(--lo)}
+.b-rev{background:var(--mid-soft);color:var(--mid)}
+.b-p{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.hier span{gap:6px}
+.famh{margin:30px 0 4px;font-size:1.3rem;letter-spacing:-.01em;padding-bottom:6px;border-bottom:2px solid var(--accent)}
+.fam{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
+.fam button[aria-pressed="true"]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.ind{border-left:4px solid var(--line);padding:2px 12px}
+.ind h4{color:var(--ink)}
+.r3{background:var(--hi-soft);color:var(--hi)}
+.r2{background:var(--mid-soft);color:var(--mid)}
+.r1{background:var(--lo-soft);color:var(--lo)}
+.ref{font-size:.75rem;font-weight:700;color:var(--accent);text-decoration:none;vertical-align:super}
+.tl{position:relative;height:30px}
+.tl .axis,.big .axis{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.tl .j0,.big .j0{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.seg{position:absolute;top:calc(50% - 5px);height:10px;border-radius:2px}
+.seg.stop{background:var(--stop)}
+.seg.stop2{background:var(--stop2)}
+.seg.cyc{background:repeating-linear-gradient(45deg,var(--cyc) 0 3px,transparent 3px 6px);border:1px solid var(--cyc)}
+.seg.res{background:var(--res);opacity:.85}
+.seg.cont{background:var(--lo);height:4px;top:calc(50% - 2px)}
+.tick{position:absolute;top:calc(100% + 1px);transform:translateX(-50%);font-size:.7rem;color:var(--muted);white-space:nowrap}
+.big .seg{height:16px;top:calc(50% - 8px)}
+.refs{font-size:.88rem}
+.refs ol{padding-left:22px;margin:6px 0}
+.refs li{margin:5px 0}
+.refs a{color:var(--accent)}
+footer{margin-top:22px;color:var(--muted);font-size:.85rem;max-width:95ch}
+footer p{margin:6px 0}
+.empty{padding:24px;color:var(--muted)}
+.hidden{display:none!important}
+@media (max-width:760px){
+  .wrap{padding:18px 12px 40px}
+  details.drug>summary{grid-template-columns:1fr 1fr;gap:6px 12px;padding:10px 12px}
+  .sname,.tlcell{grid-column:1/-1}
+  .lbl{display:block}
+  .body{padding:4px 12px 14px 12px}
+  .cdesc{padding:10px 12px 4px}
+  .count{margin-left:0}
+}
+@media print{.controls{position:static}details.cls,details.drug{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Traitements anticancéreux et chirurgie</h1>
+  <p class="lede">Thérapies ciblées, chimiothérapies cytotoxiques, hormonothérapies et autres traitements systémiques : dernière prise avant l'intervention (J-x) et délai de reprise (J+x), J0 étant le jour de la chirurgie. Chaque classe et chaque molécule se déplie pour afficher indications, bilan préopératoire, PK/PD, effets indésirables et confrontation à la littérature. Toute interruption se décide avec l'oncologue ou l'hématologue référent.</p>
+</header>
+
+<section class="panel" aria-label="Lecture de la frise">
+  <h2>Lire la frise de chaque molécule (J-56 → J+42)</h2>
+  <div class="big" id="bigScale" aria-hidden="true"></div>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--stop)"></i>Arrêt minimal avant J0</span>
+    <span><i class="sw" style="background:var(--stop2)"></i>Arrêt plus long proposé par certaines revues</span>
+    <span><i class="sw" style="background:repeating-linear-gradient(45deg,var(--cyc) 0 3px,transparent 3px 6px);border:1px solid var(--cyc)"></i>Chirurgie en fin d'intervalle entre deux administrations</span>
+    <span><i class="sw" style="background:var(--res)"></i>Pas de reprise avant (et cicatrisation acquise)</span>
+    <span><i class="sw" style="background:var(--lo);height:4px"></i>Poursuite possible</span>
+  </div>
+  <div class="legend hier" style="margin-top:12px">
+    <span><b>Source du délai, par ordre de priorité :</b></span>
+    <span><i class="badge b-rfr">Reco française</i></span>
+    <span><i class="badge b-reu">Reco européenne</i></span>
+    <span><i class="badge b-rcp">RCP (UE)</i></span>
+    <span><i class="badge b-fda">Notice FDA</i></span>
+    <span><i class="badge b-rev">Revue / essai</i>françaises et européennes, puis américaines, puis autres</span>
+    <span><i class="badge b-p">Pragmatique</i>demi-vie et cycle, sans source spécifique</span>
+  </div>
+</section>
+
+<section class="panel">
+  <details class="fold">
+    <summary>Principes généraux (déplier)</summary>
+    <div class="principles">
+      <div class="warn"><b>Anti-VEGF : un risque que la biologie ne voit pas</b>Défaut de cicatrisation, lâchage d'anastomose, perforation, fistule, hémorragie : mécanisme endothélial. TP, TCA et plaquettes normaux ne rassurent pas ; pas d'antidote. Les notices signalent des déhiscences survenant même après une cicatrisation apparente.</div>
+      <div><b>Anticorps : programmer plutôt qu'arrêter</b>Demi-vies de 1 à 4 semaines : on place la chirurgie en fin d'intervalle et les délais s'appliquent à la dernière dose reçue.</div>
+      <div><b>Petites molécules : 4–5 demi-vies</b>Environ 97 % du médicament est éliminé en 4 à 5 t½ <a class="ref" href="#ref2">[2]</a>. Les délais VEGFR-ITK ont été harmonisés dans les notices FDA ; les RCP européens restent souvent qualitatifs.</div>
+      <div class="warn"><b>Inhibiteurs de BTK : anti-agrégation</b>Risque hémorragique indépendant de la numération plaquettaire <a class="ref" href="#ref1">[1]</a>. Arrêt J-3 à J-7, reprise J+3 à J+7 selon le geste. La transfusion plaquettaire est le recours en cas de saignement.</div>
+      <div class="warn"><b>Chimiothérapies cytotoxiques : 4 à 6 semaines</b>Le TNCD fixe 4 à 6 semaines entre la fin de la chimiothérapie et une hépatectomie, et une chimiothérapie postopératoire au plus tard 4 à 6 semaines après <a class="ref" href="#ref7">[7]</a>. Hors protocole : au moins 4 semaines et neutropénie corrigée <a class="ref" href="#ref2">[2]</a>. Gestes mineurs (PAC, biopsie) : simplement hors nadir.</div>
+      <div><b>Seuils plaquettaires (HAS 2015)</b>50 G/L pour la plupart des gestes invasifs et la rachianesthésie ; 80 G/L pour la péridurale ; 100 G/L en neurochirurgie <a class="ref" href="#ref10">[10]</a>. Les thrombopénies retardées (lomustine, mitomycine) ou prolongées (témozolomide) imposent une NFS au plus près du geste.</div>
+      <div class="warn"><b>Produits sanguins irradiés</b>Analogues des purines : jusqu'à 1 an après l'arrêt ; autogreffe ≥ 3 mois, allogreffe ≥ 1 an ; anti-CD52 et sérum antilymphocytaire <a class="ref" href="#ref9">[9]</a>. CAR-T : de 7 jours avant la leucaphérèse à ≥ 90 jours après <a class="ref" href="#ref12">[12]</a>. À préciser sur chaque prescription.</div>
+      <div><b>Axe corticotrope</b>Dexaméthasone en neuro-oncologie, prednisone de l'abiratérone, mitotane, toxicités immunes : hydrocortisone 100 mg IV à l'induction puis perfusion continue <a class="ref" href="#ref15">[15]</a>.</div>
+      <div><b>Bilan de base commun</b>Pour tout patient sous traitement anticancéreux : NFS avec plaquettes, ionogramme avec K⁺ et Mg²⁺, créatinine, bilan hépatique, glycémie, PA et ECG. Chaque molécule précise ensuite ce qui s'y ajoute (ETT, TSH, protéinurie, cortisol, RAI…). Ces bilans reprennent les surveillances prévues par les notices et les revues citées ; ils ne constituent pas une recommandation formalisée.</div>
+      <div><b>Interactions et QT</b>Nombreux substrats, inhibiteurs ou inducteurs du CYP3A4 (azolés, macrolides, midazolam) et allongements du QT : ECG, K⁺ et Mg²⁺ avant ondansétron, dropéridol, halopéridol, azithromycine.</div>
+      <div><b>Hiérarchie des sources</b>Recommandations françaises, puis européennes, puis RCP ; à défaut, revues françaises ou européennes, puis américaines, puis autres. Aucune recommandation ne couvre l'ensemble : beaucoup de délais restent issus de notices, de protocoles d'essais ou de revues <a class="ref" href="#ref2">[2]</a>.</div>
+    </div>
+  </details>
+</section>
+
+<div class="controls" role="search">
+  <div class="fam" role="group" aria-label="Famille de traitements"><button type="button" data-f="" aria-pressed="true">Tout</button><button type="button" data-f="cib" aria-pressed="false">Thérapies ciblées</button><button type="button" data-f="chi" aria-pressed="false">Chimiothérapies</button><button type="button" data-f="hor" aria-pressed="false">Hormonothérapies</button><button type="button" data-f="aut" aria-pressed="false">Autres</button></div>
+  <input type="search" id="q" placeholder="Rechercher une molécule, une indication, un effet ou un examen (ex. glioblastome, QT, ETT)" aria-label="Rechercher">
+  <label><input type="checkbox" id="onlyHi"> Risque hémorragique ou cicatriciel élevé</label>
+  <label><input type="checkbox" id="onlyLbl"> Reco, RCP ou notice uniquement</label>
+  <button type="button" id="openAll">Tout déplier</button>
+  <button type="button" id="closeAll">Tout replier</button>
+  <span class="count" id="count" aria-live="polite"></span>
+</div>
+
+<main id="list"></main>
+<p class="empty hidden" id="empty">Aucune correspondance. Essayez la DCI, la cible (ex. VEGFR) ou un effet (ex. QT).</p>
+
+<section class="panel refs" id="refs">
+  <h2>Références</h2>
+  <ol>
+    <li id="ref1">Ghoche MT, Miki K, Yuan F, et al. Perioperative Management of Targeted and Immunologic Agents in Neurosurgical Oncology. <i>Neurosurgery</i> 2026;99(3):519-529. Revue systématique. <a href="https://doi.org/10.1227/neu.0000000000003930">doi:10.1227/neu.0000000000003930</a></li>
+    <li id="ref2">Galuia M, Fedorova J, McHayleh W, et al. Perioperative Drug Management of Systemic Therapies in Breast Cancer: A Literature Review and Treatment Recommendations. <i>Curr Oncol</i> 2025;32(3):154. <a href="https://doi.org/10.3390/curroncol32030154">doi:10.3390/curroncol32030154</a></li>
+    <li id="ref3">Gutierrez C, Rajendram P, Idowu O. Novel Cancer Therapeutics: Perioperative Implications and Challenges. <i>Anesth Analg</i> 2025;140(4):753-766. <a href="https://doi.org/10.1213/ANE.0000000000007210">doi:10.1213/ANE.0000000000007210</a></li>
+    <li id="ref4">Pignot G, Lebret T, Chekulaev D, et al. Cicatrisation et thérapies ciblées : quelle gestion en période périopératoire ? <i>Prog Urol</i> 2011;21(3):166-72. <a href="https://doi.org/10.1016/j.purol.2010.09.023">doi:10.1016/j.purol.2010.09.023</a></li>
+    <li id="ref5">Perioperative care of patients with chronic myeloid leukemia on tyrosine kinase inhibitors. <i>Front Oncol</i> 2026. <a href="https://doi.org/10.3389/fonc.2026.1899207">doi:10.3389/fonc.2026.1899207</a></li>
+    <li id="ref6">Notices FDA (DailyMed, accessdata.fda.gov) relues le 29/09/2026 : bévacizumab et biosimilaires, ramucirumab, sunitinib, sorafénib, pazopanib, axitinib, cabozantinib, lenvatinib, tivozanib, ponatinib, selpercatinib, ibrutinib ; RCP britannique du zanubrutinib.</li>
+    <li id="ref7"><b>Reco française.</b> Thésaurus national de cancérologie digestive (SNFGE, FFCD, UNICANCER, SFCD, SFRO, ACHBT…). Chapitre 4 : cancer colorectal métastatique, version du 11/03/2024. <a href="https://onconormandie.fr/wp-content/uploads/2024/01/tncd_chap-04-cancer-colorectal-metastatique_2024-03-11_0.pdf">PDF</a> ; version à jour sur tncd.org</li>
+    <li id="ref8"><b>Reco française.</b> INCa, HAS. Recherche de déficit en dihydropyrimidine déshydrogénase en vue de prévenir certaines toxicités sévères survenant sous traitement comportant des fluoropyrimidines. Décembre 2018, actualisation septembre 2023. <a href="https://www.has-sante.fr/jcms/c_2891090/fr/recherche-de-deficit-en-dihydropyrimidine-deshydrogenase-en-vue-de-prevenir-certaines-toxicites-severes-survenant-sous-traitement-comportant-des-fluoropyrimidines">has-sante.fr</a></li>
+    <li id="ref9"><b>Reco française.</b> HAS. Transfusion de globules rouges homologues : produits, indications, alternatives. Novembre 2014 (chapitre irradiation). <a href="https://www.has-sante.fr/jcms/c_1349939/fr/transfusions-de-globules-rouges-homologues-produits-indications-alternatives">has-sante.fr</a></li>
+    <li id="ref10"><b>Reco française.</b> HAS, ANSM. Transfusion de plaquettes : produits, indications. Octobre 2015. <a href="https://www.has-sante.fr/jcms/c_2571571/fr/transfusion-de-plaquettes-produits-indications">has-sante.fr</a> (actualisation SFH/SFTS annoncée en 2026)</li>
+    <li id="ref11"><b>Reco européenne.</b> Lyon AR, López-Fernández T, Couch LS, et al. 2022 ESC Guidelines on cardio-oncology. <i>Eur Heart J</i> 2022;43:4229-4361. <a href="https://doi.org/10.1093/eurheartj/ehac244">doi:10.1093/eurheartj/ehac244</a></li>
+    <li id="ref12"><b>Reco européenne.</b> Hayden PJ, Roddie C, Bader P, et al. Management of adults and children receiving CAR T-cell therapy: 2021 best practice recommendations of the EBMT, JACIE and EHA. <i>Ann Oncol</i> 2022;33:259-275. <a href="https://eprints.whiterose.ac.uk/id/eprint/187848/1/Hayden%20et%20al%20EBMT%20EHA%20CART%20Guidelines%202022.pdf">texte intégral</a></li>
+    <li id="ref13"><b>Reco européenne.</b> Grozinsky-Glasberg S, Davar J, Hofland J, et al. ENETS 2022 guidance paper for carcinoid syndrome and carcinoid heart disease. <i>J Neuroendocrinol</i> 2022;34:e13146. <a href="https://doi.org/10.1111/jne.13146">doi:10.1111/jne.13146</a> ; et ENETS 2009, pre- and perioperative therapy. <a href="https://doi.org/10.1159/000225949">doi:10.1159/000225949</a></li>
+    <li id="ref14"><b>Reco européenne.</b> Fassnacht M, Dekkers OM, Else T, et al. ESE/ENSAT Clinical Practice Guidelines on the management of adrenocortical carcinoma in adults. <i>Eur J Endocrinol</i> 2018;179:G1-G46. <a href="https://doi.org/10.1530/EJE-18-0608">doi:10.1530/EJE-18-0608</a></li>
+    <li id="ref15"><b>Reco européenne (britannique).</b> Woodcock T, Barker P, Daniel S, et al. Guidelines for the management of glucocorticoids during the peri-operative period for patients with adrenal insufficiency (AAGBI, SfE, RCP). <i>Anaesthesia</i> 2020. <a href="https://ora.ox.ac.uk/objects/uuid:19112d18-7211-47f8-b8b9-367198f0d993">texte intégral</a></li>
+    <li id="ref16"><b>Reco française.</b> Société française de stomatologie, chirurgie maxillo-faciale et chirurgie orale. Ostéonécrose des mâchoires en chirurgie oromaxillofaciale et implantaire. <a href="https://www.grio.org/documents/page500/boite-a-outils-osteoporose500-1401218783.pdf">PDF (GRIO)</a></li>
+    <li id="ref17"><b>Reco européenne et essais.</b> ESMO, eUpdate gastric cancer 2019 (FLOT périopératoire, I-A) <a href="https://www.esmo.org/guidelines/gastrointestinal-cancers/gastric-cancer/eupdate-gastric-cancer-treatment-recommendations">esmo.org</a> ; ESMO Gastric and oesophageal cancer guideline, <i>Ann Oncol</i> 2026 ; protocole RAMSES/FLOT7 <a href="https://clinicaltrials.gov/study/NCT02661971">NCT02661971</a></li>
+    <li id="ref18"><b>Revue européenne.</b> Allan N, Siller C, Breen A. Anaesthetic implications of chemotherapy. <i>Contin Educ Anaesth Crit Care Pain</i> 2012;12:52-56. <a href="https://www.e-safe-anaesthesia.org/e_library/11/Anaesthetic_implications_of_chemotherapy.pdf">PDF</a></li>
+    <li id="ref19"><b>Revue européenne.</b> Kvolik S, Glavas-Obrovac L, Sakic K, et al. Anaesthetic implications of anticancer chemotherapy. <i>Eur J Anaesthesiol</i> 2005;22:859-871. <a href="https://doi.org/10.1017/s026502150300139x">doi:10.1017/s026502150300139x</a></li>
+    <li id="ref20"><b>RCP.</b> RCP ANSM/EMA (tamoxifène, pémétrexed, procarbazine, abiratérone, enzalutamide, apalutamide, mitotane, Lutathera) et fiches médicaments INCa (procarbazine, 2022). <a href="https://base-donnees-publique.medicaments.gouv.fr">base de données publique des médicaments</a></li>
+    <li id="ref21"><b>Revue américaine.</b> Xu A, Suz P, Reljic T, et al. Perioperative carcinoid crisis: a systematic review and meta-analysis. <i>Cancers</i> 2022;14:2966. <a href="https://doi.org/10.3390/cancers14122966">doi:10.3390/cancers14122966</a></li>
+    <li id="ref22"><b>Série américaine.</b> Ong K, et al. Perioperative continuation of temozolomide and lomustine in high-grade glioma resection. <i>J Neurosurg Case Lessons</i> 2023. <a href="https://doi.org/10.3171/CASE23341">doi:10.3171/CASE23341</a></li>
+    <li id="ref23"><b>Reco britannique (source secondaire).</b> Committee on Safety of Medicines / MHRA, tamoxifène et thromboembolie veineuse, tel que relayé par GPnotebook. <a href="https://gpnotebook.com/fr/pages/gynecologie/tamoxifene-et-thromboembolie-veineuse">gpnotebook.com</a></li>
+    <li id="ref24"><b>Série canadienne.</b> Bleomycin and postoperative pulmonary complications: 20 procedures in 14 patients. <i>Can J Anaesth</i>. <a href="https://link.springer.com/article/10.1007/BF03007042">doi:10.1007/BF03007042</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p><b>Gestes mineurs</b> (PAC, biopsie, extraction dentaire) : délais plus courts souvent pratiqués, sans consensus. Les notices du cabozantinib et du lenvatinib incluent explicitement la chirurgie dentaire ; sous anti-résorptifs osseux, avis de chirurgie orale.</p>
+  <p><b>Reprise</b> : toujours conditionnée à une cicatrisation satisfaisante, à la reprise du transit (formes orales) et à l'absence de complication. Les notices précisent que la sécurité d'une reprise après complication cicatricielle n'est pas établie.</p>
+  <p>Version du 1er décembre 2026. Les AMM et disponibilités en France évoluent : vérifier le RCP en vigueur (base de données publique des médicaments) avant toute décision.</p>
+</footer>
+</div>
+
+<script>
+const L=-56,R=42,span=R-L;
+const x=d=>((d-L)/span*100).toFixed(2)+'%';
+
+const C={
+vegfab:{n:"Anti-VEGF : anticorps et protéine de fusion",r:"≥ 4 semaines avant, ≥ 2 à 4 semaines après",d:"Neutralisent le VEGF ou son récepteur. Demi-vies longues. Risque maximal pour la cicatrisation et les anastomoses ; délais officiels explicites dans les notices. La revue systématique neurochirurgicale retient ≥ 4 semaines avant et 2 à 4 semaines après [1] ; la revue urologique française proposait ≥ 5 semaines avant [4]."},
+vegftki:{n:"Anti-angiogéniques : ITK multicibles (VEGFR)",r:"Délais propres à chaque molécule (J-2 à J-24), reprise ≥ J+14",d:"Inhibiteurs oraux des VEGFR. Les notices FDA donnent des délais chiffrés, globalement proches de 4–5 demi-vies, avec une reprise ≥ 2 semaines après une chirurgie majeure. La revue de 2011 [4] proposait un arrêt de 24–48 h seulement : ces délais sont aujourd'hui dépassés par les notices."},
+egfrab:{n:"EGFR : anticorps",r:"Chirurgie en fin d'intervalle",d:"Pas d'effet sur l'hémostase ni de délai officiel. Enjeux : hypomagnésémie, réactions à la perfusion, toxicité cutanée."},
+egfrtki:{n:"EGFR : ITK",r:"Arrêt court (J-3 à J-7)",d:"Faible risque cicatriciel. Données périopératoires rares ; délais fondés sur la demi-vie. Interrompre le moins longtemps possible (flare tumoral décrit)."},
+alk:{n:"ALK, ROS1, NTRK",r:"Arrêt court (J-1 à J-5)",d:"Pas de délai officiel. Enjeux : bradycardie, interactions CYP3A, effets neurocognitifs, événements pulmonaires à la reprise (brigatinib)."},
+braf:{n:"BRAF, MEK",r:"J-2 à J-7",d:"Données périopératoires limitées selon la revue systématique [1]. Enjeux : fièvre médicamenteuse, hémorragies, dysfonction VG."},
+her2:{n:"HER2",r:"Selon l'agent : poursuite (trastuzumab seul) à arrêt de 4 semaines (ADC)",d:"La revue de chirurgie mammaire [2] distingue le trastuzumab seul (poursuite), le pertuzumab ou les associations (arrêt 4 semaines avant, en particulier en cas de reconstruction) et les ADC (4 semaines, faute de données, par analogie avec les critères d'exclusion des essais)."},
+cdk:{n:"CDK4/6",r:"J-7, reprise J+14 à J+21",d:"Neutropénie rapidement réversible (effet cytostatique). Revue mammaire [2] : arrêt 7 jours avant, reprise à 2 (abémaciclib) ou 3 semaines (palbociclib, ribociclib). Revue neurochirurgicale [1] : interruption de 2 à 7 jours et reprise à 1–2 semaines."},
+parp:{n:"PARP",r:"J-3 à J-7, reprise ≈ J+10 à J+14",d:"Pas de délai officiel ; les protocoles des essais de l'olaparib imposaient l'arrêt 3 jours avant et la reprise environ 10 jours après [2]. Surveiller la NFS."},
+pi3k:{n:"PI3K, AKT, mTOR",r:"mTOR : J-7 / J+14 ; PI3K/AKT : avis divergents",d:"Les inhibiteurs de mTOR sont, avec les anti-VEGF, les agents au risque cicatriciel le plus élevé [1]. Pour l'alpélisib et le capivasertib, les propositions divergent fortement (poursuite, arrêt de quelques jours ou de 4 semaines) : voir chaque molécule."},
+misc:{n:"KRAS G12C, MET, RET, FGFR",r:"RET : délais officiels ; autres : arrêt court",d:"Les inhibiteurs de RET ont des délais officiels liés au risque cicatriciel. Pour les autres, pas de délai officiel."},
+bcr:{n:"BCR-ABL, KIT, PDGFRA",r:"Arrêt court, sauf ponatinib et riprétinib (J-7)",d:"Revue de 2026 sur la LMC [5] : la pratique courante d'une interruption de 1 à 2 semaines vise surtout les agents anti-angiogéniques ; aucun seuil périopératoire validé. Enjeux : dysfonction plaquettaire (dasatinib), QT, interactions."},
+btk:{n:"BTK, BCL-2",r:"BTK : J-3 à J-7 / J+3 à J+7",d:"Risque hémorragique des inhibiteurs de BTK indépendant de la numération plaquettaire [1] ; délai inscrit dans les notices."},
+jak:{n:"JAK, FLT3, IDH",r:"Ne pas arrêter brutalement les anti-JAK",d:"Immunosuppression des anti-JAK : interruption brève (2–7 jours) et reprise à 1–2 semaines selon la revue neurochirurgicale [1], mais le ruxolitinib expose à un syndrome de sevrage."},
+myel:{n:"Myélome : IMiD et inhibiteurs du protéasome",r:"Hors jours d'administration ; thromboprophylaxie",d:"Pas de délai officiel. Enjeux : thromboses (IMiD), neuropathie autonome et thrombopénie cyclique (bortézomib), cardiotoxicité (carfilzomib)."},
+mab:{n:"Anticorps anti-CD20, anti-CD38 et bispécifiques",r:"Pas d'effet sur l'hémostase ; fin d'intervalle",d:"Enjeux : immunodépression prolongée, interférence transfusionnelle des anti-CD38, syndrome de relargage cytokinique des bispécifiques."},
+adc:{n:"Conjugués anticorps-médicament (ADC)",r:"≈ 4 semaines avant et après (revue mammaire)",d:"Aucune donnée spécifique ; la revue mammaire [2] propose 4 semaines avant et 3–4 semaines après, par analogie avec les critères d'exclusion des essais. Délais conservateurs."},
+ici:{n:"Annexe : inhibiteurs de points de contrôle immunitaires",r:"Poursuite possible",d:"Hors thérapies ciblées au sens strict. La revue mammaire [2] ne retrouve pas d'effet sur la cicatrisation et propose de poursuivre ; la revue d'Anesthesia & Analgesia [3] détaille les toxicités immunes à reconnaître en périopératoire."}
+};
+
+const D=[
+// VEGF mAb
+{c:"vegfab",n:"Bévacizumab",b:"Avastin® et biosimilaires",t:"VEGF-A",a:"IV toutes les 2 ou 3 sem",pk:"t½ ≈ 20 j (11–50)",ae:"HTA, protéinurie, défaut de cicatrisation, hémorragies, perforation, fistules, fasciite nécrosante, thromboses artérielles et veineuses, PRES",stop:"≥ J-35 à J-42 (TNCD : ≥ 5–6 sem ; notice : ≥ 28 j)",res:"≥ J+28 et plaie cicatrisée",s:35,sp:42,r:28,k:"hold",v:"v",src:"rfr",ver:false,risk:3,note:"Contrôler PA et BU. La recommandation française (TNCD, ≥ 5–6 semaines) prime sur la notice (28 jours).",lit:[["7","Intervalle libre d'au moins 5 à 6 semaines (2 demi-vies) entre le dernier bévacizumab et l'hépatectomie ; pas de bévacizumab avec la dernière cure préopératoire ; pas de délai de reprise précisé."],["6","Notice : au moins 28 jours avant et après, fasciite nécrosante mentionnée ; 15 % de complications cicatricielles chez des patients opérés sous bévacizumab (CCR)."],["4","Arrêt ≥ 5 semaines avant, reprise à 4 semaines."],["1","Anticorps anti-VEGF : arrêt ≥ 4 semaines avant, reprise à 2–4 semaines."]]},
+{c:"vegfab",n:"Aflibercept IV",b:"Zaltrap®",t:"Piège VEGF-A, VEGF-B, PlGF",a:"IV toutes les 2 sem (avec FOLFIRI)",pk:"t½ ≈ 6 j",ae:"Idem bévacizumab ; neutropénie et diarrhée (FOLFIRI)",stop:"≥ J-28",res:"≥ J+28 et plaie cicatrisée",s:28,r:28,k:"hold",v:"l",risk:3,note:"Ne pas confondre avec l'aflibercept intravitréen (Eylea®).",lit:[["1","Classe des anticorps anti-VEGF : ≥ 4 semaines avant."]]},
+{c:"vegfab",n:"Ramucirumab",b:"Cyramza®",t:"VEGFR-2",a:"IV toutes les 2 ou 3 sem",pk:"t½ ≈ 14 j",ae:"HTA, protéinurie, hémorragies, perforation, défaut de cicatrisation, thromboses artérielles ; décompensation chez le cirrhotique Child B–C",stop:"J-28",res:"≥ J+14 et plaie cicatrisée",s:28,r:14,k:"hold",v:"v",risk:3,note:"",lit:[["6","Notice : arrêt 28 jours avant, pas de reprise avant au moins 2 semaines après une chirurgie majeure."]]},
+// VEGFR TKI
+{c:"vegftki",n:"Sunitinib",b:"Sutent®",t:"VEGFR, PDGFR, KIT, FLT3, RET",a:"PO 1×/j ; 4 sem/2 sem ou 2/1",pk:"t½ 40–60 h ; métabolite actif 80–110 h",ae:"HTA, hypothyroïdie, dysfonction VG, thrombopénie, hémorragies, syndrome main-pied, QT, défaut de cicatrisation",stop:"≥ J-21",res:"≥ J+14 et plaie cicatrisée",s:21,r:14,k:"hold",v:"v",risk:3,note:"Doser la TSH.",lit:[["6","Notice : au moins 3 semaines avant, au moins 2 semaines après."]]},
+{c:"vegftki",n:"Sorafénib",b:"Nexavar®",t:"VEGFR, PDGFR, RAF",a:"PO 2×/j",pk:"t½ 25–48 h",ae:"Syndrome main-pied, HTA, hémorragies, ischémie myocardique, QT, hépatite, défaut de cicatrisation",stop:"≥ J-10",res:"≥ J+14 et plaie cicatrisée",s:10,r:14,k:"hold",v:"v",risk:3,note:"Souvent CHC : intégrer la coagulopathie de la cirrhose.",lit:[["6","Notice : au moins 10 jours avant, au moins 2 semaines après."]]},
+{c:"vegftki",n:"Pazopanib",b:"Votrient®",t:"VEGFR, PDGFR, KIT",a:"PO 1×/j à jeun",pk:"t½ ≈ 31 h",ae:"Hépatotoxicité, HTA, QT, hémorragies, perforation, hypothyroïdie",stop:"≥ J-7",res:"≥ J+14 et plaie cicatrisée",s:7,r:14,k:"hold",v:"v",risk:3,note:"Bilan hépatique préopératoire.",lit:[["6","Notice : au moins 1 semaine avant, au moins 2 semaines après."]]},
+{c:"vegftki",n:"Axitinib",b:"Inlyta®",t:"VEGFR-1, 2, 3",a:"PO 2×/j (souvent avec pembrolizumab ou avélumab)",pk:"t½ 2,5–6 h",ae:"HTA précoce, protéinurie, hypothyroïdie, hémorragies, perforation, défaut de cicatrisation",stop:"≥ J-2",res:"≥ J+14 et plaie cicatrisée",s:2,r:14,k:"hold",v:"v",risk:3,note:"Si association à une immunothérapie : dépister les toxicités immunes endocriniennes.",lit:[["6","Notice : au moins 2 jours avant, au moins 2 semaines après ; reprise à dose réduite si complication."]]},
+{c:"vegftki",n:"Cabozantinib",b:"Cabometyx® (cp), Cometriq® (gél.)",t:"VEGFR-2, MET, AXL, RET",a:"PO 1×/j à jeun",pk:"t½ ≈ 99–120 h",ae:"Perforations et fistules, hémorragies, HTA, thromboses, ostéonécrose de la mâchoire, diarrhée, hypocalcémie",stop:"≥ J-21 (y compris chirurgie dentaire)",res:"≥ J+14 et plaie cicatrisée",s:21,r:14,k:"hold",v:"v",risk:3,note:"Demi-vie longue : ne pas raccourcir. Le délai du RCP européen n'a pas été relu ici.",lit:[["6","Notice FDA : au moins 3 semaines avant, chirurgie dentaire incluse ; au moins 2 semaines après. Les protocoles d'essais parlent de 3 semaines ≈ 5 demi-vies."]]},
+{c:"vegftki",n:"Lenvatinib",b:"Lenvima®, Kisplyx®",t:"VEGFR-1–3, FGFR-1–4, PDGFRα, RET, KIT",a:"PO 1×/j",pk:"t½ ≈ 28 h",ae:"HTA fréquente et sévère, protéinurie, hémorragies, perforations et fistules, QT, hypocalcémie, ostéonécrose de la mâchoire",stop:"≥ J-7 (y compris soins dentaires invasifs)",res:"≥ J+14 et plaie cicatrisée",s:7,r:14,k:"hold",v:"v",risk:3,note:"",lit:[["6","Notice : au moins 1 semaine avant une chirurgie ou un geste dentaire invasif, au moins 2 semaines après."]]},
+{c:"vegftki",n:"Régorafénib",b:"Stivarga®",t:"VEGFR, TIE2, KIT, RET, RAF, PDGFR, FGFR",a:"PO 1×/j, 3 sem sur 4",pk:"t½ ≈ 28 h ; métabolites actifs ≈ 50 h",ae:"Hépatotoxicité sévère, hémorragies, perforation, syndrome main-pied, HTA",stop:"≥ J-14",res:"≥ J+14 et plaie cicatrisée",s:14,r:14,k:"hold",v:"l",risk:3,note:"",lit:[["6","Délai de 2 semaines repris dans les protocoles d'essais ; notice non relue en entier."]]},
+{c:"vegftki",n:"Tivozanib",b:"Fotivda®",t:"VEGFR-1–3",a:"PO 1×/j, 3 sem sur 4",pk:"t½ ≈ 4,5–5 j",ae:"HTA, thromboses artérielles, hémorragies, protéinurie, dysthyroïdie, PRES",stop:"≥ J-24",res:"≥ J+14 et plaie cicatrisée",s:24,r:14,k:"hold",v:"v",risk:3,note:"",lit:[["6","Notice : au moins 24 jours avant, au moins 2 semaines après."]]},
+{c:"vegftki",n:"Fruquintinib",b:"Fruzaqla®",t:"VEGFR-1–3",a:"PO 1×/j, 3 sem sur 4",pk:"t½ ≈ 42 h",ae:"HTA, hémorragies, perforation, protéinurie, hépatotoxicité",stop:"≥ J-14",res:"≥ J+14 et plaie cicatrisée",s:14,r:14,k:"hold",v:"l",risk:3,note:"Accès en France à vérifier.",lit:[]},
+{c:"vegftki",n:"Vandétanib",b:"Caprelsa®",t:"VEGFR, EGFR, RET",a:"PO 1×/j",pk:"t½ ≈ 19 j",ae:"Allongement du QT marqué, torsades, diarrhée, photosensibilité, HTA, hémorragies",stop:"Pas de délai officiel : discuter J-21 à J-28",res:"≥ J+14 et plaie cicatrisée",s:21,sp:28,r:14,k:"hold",v:"p",risk:3,note:"ECG, K⁺, Mg²⁺ ; éviter tout médicament allongeant le QT.",lit:[]},
+{c:"vegftki",n:"Nintédanib",b:"Vargatef® (oncologie), Ofev® (fibrose)",t:"VEGFR, FGFR, PDGFR",a:"PO 2×/j (avec docétaxel en oncologie)",pk:"t½ 10–15 h",ae:"Diarrhée, hépatotoxicité, hémorragies, perforation, thromboses",stop:"J-7 par analogie",res:"≥ J+14 par analogie",s:7,r:14,k:"hold",v:"p",risk:2,note:"",lit:[]},
+// EGFR mAb
+{c:"egfrab",n:"Cétuximab",b:"Erbitux®",t:"EGFR (IgG1 chimérique)",a:"IV hebdomadaire ou toutes les 2 sem",pk:"t½ ≈ 4–7 j",ae:"Rash acnéiforme, hypomagnésémie (→ hypoK, hypoCa), réactions à la perfusion (anticorps anti-α-gal), pneumopathie rare",stop:"Fin d'intervalle (≈ J-14)",res:"Dès cicatrisation (J+14 à J+28)",s:14,r:14,k:"cycle",v:"p",risk:1,note:"Mg²⁺ et K⁺ préopératoires.",lit:[]},
+{c:"egfrab",n:"Panitumumab",b:"Vectibix®",t:"EGFR (IgG2 humain)",a:"IV toutes les 2 sem",pk:"t½ ≈ 7,5 j",ae:"Toxicité cutanée, hypomagnésémie, diarrhée, kératite, pneumopathie",stop:"Fin d'intervalle (≈ J-14)",res:"Dès cicatrisation (J+14 à J+28)",s:14,r:14,k:"cycle",v:"p",risk:1,note:"",lit:[]},
+{c:"egfrab",n:"Amivantamab",b:"Rybrevant®",t:"Bispécifique EGFR-MET",a:"IV (± lazertinib PO)",pk:"t½ ≈ 11 j",ae:"Réactions à la perfusion, rash, paronychie, œdèmes, hypoalbuminémie, pneumopathie ; thromboses veineuses fréquentes avec le lazertinib",stop:"Fin d'intervalle",res:"Dès cicatrisation",s:14,r:14,k:"cycle",v:"p",risk:2,note:"Avec lazertinib, anticoagulation prophylactique recommandée les 4 premiers mois : l'intégrer au plan périopératoire.",lit:[]},
+// EGFR TKI
+{c:"egfrtki",n:"Osimertinib",b:"Tagrisso®",t:"EGFR (dont T790M), 3ᵉ génération",a:"PO 1×/j",pk:"t½ ≈ 48 h",ae:"Pneumopathie interstitielle, QT, dysfonction VG, diarrhée, rash",stop:"J-3 à J-7",res:"≈ J+7 à J+14",s:3,sp:7,r:7,k:"hold",v:"p",risk:1,note:"Vigilance pneumopathie après chirurgie thoracique.",lit:[["3","Pneumopathie des ITK : arrêt et corticoïdes selon les recommandations de prise en charge."]]},
+{c:"egfrtki",n:"Erlotinib, géfitinib",b:"Tarceva®, Iressa®",t:"EGFR réversible, 1ʳᵉ génération",a:"PO 1×/j",pk:"t½ ≈ 36 h (erlotinib, ↓ chez le fumeur) ; ≈ 48 h (géfitinib)",ae:"Rash, diarrhée, hépatotoxicité, pneumopathie, perforation rare",stop:"J-3 à J-5",res:"≈ J+7",s:3,sp:5,r:7,k:"hold",v:"p",risk:1,note:"IPP et anti-H2 réduisent l'absorption.",lit:[]},
+{c:"egfrtki",n:"Afatinib, dacomitinib",b:"Giotrif®, Vizimpro®",t:"Pan-HER irréversible, 2ᵉ génération",a:"PO 1×/j",pk:"t½ ≈ 37 h (afatinib) ; ≈ 70 h (dacomitinib)",ae:"Diarrhée sévère, mucite, rash, paronychie, pneumopathie",stop:"J-3 (afatinib) à J-7 (dacomitinib)",res:"Dès reprise du transit",s:3,sp:7,r:7,k:"hold",v:"p",risk:1,note:"Corriger volémie et électrolytes avant induction.",lit:[]},
+// ALK
+{c:"alk",n:"Alectinib",b:"Alecensa®",t:"ALK, RET",a:"PO 2×/j avec repas",pk:"t½ ≈ 33 h",ae:"Myalgies et CPK, bradycardie, hépatotoxicité, photosensibilité",stop:"J-3 à J-5",res:"Dès reprise alimentaire",s:3,sp:5,r:3,k:"hold",v:"p",risk:1,note:"Bradycardie : prudence avec dexmédétomidine et bêtabloquants.",lit:[]},
+{c:"alk",n:"Brigatinib",b:"Alunbrig®",t:"ALK, ROS1",a:"PO 1×/j",pk:"t½ ≈ 25 h",ae:"Événements pulmonaires précoces à l'initiation ou à la reprise, HTA, bradycardie, CPK",stop:"J-2 à J-5",res:"Si interruption ≥ 14 j : 90 mg pendant 7 j puis dose pleine",s:2,sp:5,r:3,k:"hold",v:"l",risk:1,note:"SpO₂ et symptômes respiratoires à la reprise.",lit:[]},
+{c:"alk",n:"Lorlatinib",b:"Lorviqua®",t:"ALK, ROS1",a:"PO 1×/j",pk:"t½ ≈ 24 h ; inducteur modéré du CYP3A",ae:"Dyslipidémie, troubles cognitifs et de l'humeur, œdèmes, BAV",stop:"J-2 à J-5",res:"Dès reprise alimentaire",s:2,sp:5,r:3,k:"hold",v:"p",risk:1,note:"Troubles neurocognitifs à distinguer d'une confusion postopératoire. Induit le CYP3A (↓ midazolam).",lit:[]},
+{c:"alk",n:"Crizotinib",b:"Xalkori®",t:"ALK, ROS1, MET",a:"PO 2×/j",pk:"t½ ≈ 42 h ; inhibiteur modéré du CYP3A",ae:"Bradycardie, QT, troubles visuels, hépatotoxicité, pneumopathie",stop:"J-3 à J-5",res:"Dès reprise alimentaire",s:3,sp:5,r:3,k:"hold",v:"p",risk:1,note:"",lit:[]},
+{c:"alk",n:"Entrectinib, larotrectinib",b:"Rozlytrek®, Vitrakvi®",t:"NTRK (± ROS1, ALK)",a:"PO",pk:"t½ ≈ 20 h, métabolite 40 h (entrectinib) ; ≈ 3 h (larotrectinib)",ae:"Vertiges, troubles cognitifs, prise de poids, hépatotoxicité ; QT et insuffisance cardiaque (entrectinib)",stop:"J-1 à J-3",res:"Dès reprise alimentaire",s:1,sp:3,r:3,k:"hold",v:"p",risk:1,note:"Syndrome douloureux de sevrage décrit à l'arrêt des anti-TRK.",lit:[]},
+// BRAF
+{c:"braf",n:"Dabrafénib + tramétinib",b:"Tafinlar® + Mekinist®",t:"BRAF V600 + MEK1/2",a:"PO",pk:"t½ ≈ 8 h (dabrafénib) ; ≈ 4 j (tramétinib)",ae:"Fièvre fréquente, hémorragies, ↓ FEVG, thromboses, choriorétinopathie, pneumopathie",stop:"J-3 à J-7",res:"≈ J+7 à J+14",s:3,sp:7,r:7,k:"hold",v:"p",risk:2,note:"Fièvre médicamenteuse : diagnostic différentiel d'un sepsis postopératoire.",lit:[["1","Données périopératoires limitées pour les inhibiteurs BRAF/MEK."]]},
+{c:"braf",n:"Encorafénib + binimétinib",b:"Braftovi® + Mektovi®",t:"BRAF V600 + MEK1/2",a:"PO",pk:"t½ ≈ 3,5–6 h ; ≈ 3,5 h",ae:"Hémorragies, ↓ FEVG, QT, thromboses, rhabdomyolyse, uvéite",stop:"J-2 à J-3",res:"Dès cicatrisation",s:2,sp:3,r:7,k:"hold",v:"p",risk:2,note:"",lit:[["1","Données périopératoires limitées pour les inhibiteurs BRAF/MEK."]]},
+{c:"braf",n:"Vémurafénib + cobimétinib",b:"Zelboraf® + Cotellic®",t:"BRAF V600 + MEK",a:"PO",pk:"t½ ≈ 57 h ; ≈ 44 h",ae:"Photosensibilité, QT, hémorragies (cobimétinib), rhabdomyolyse",stop:"J-5 à J-7",res:"Dès cicatrisation",s:5,sp:7,r:7,k:"hold",v:"p",risk:2,note:"",lit:[["1","Données périopératoires limitées pour les inhibiteurs BRAF/MEK."]]},
+// HER2
+{c:"her2",n:"Trastuzumab",b:"Herceptin® et biosimilaires (IV, SC)",t:"HER2 (domaine IV)",a:"IV ou SC toutes les 3 sem",pk:"t½ ≈ 28 j",ae:"Dysfonction VG, réactions à la perfusion",stop:"Poursuite possible",res:"Poursuite",s:0,r:0,k:"none",v:"p",risk:1,note:"Aucun effet sur l'hémostase. FEVG récente avant anesthésie.",lit:[["2","Trastuzumab seul non associé aux complications de site opératoire : chirurgie possible sans interruption."]]},
+{c:"her2",n:"Pertuzumab (± trastuzumab)",b:"Perjeta®, Phesgo® (SC)",t:"HER2 (domaine II)",a:"IV ou SC toutes les 3 sem",pk:"t½ ≈ 18 j",ae:"Diarrhée, dysfonction VG",stop:"≈ J-28 (surtout si reconstruction)",res:"Dès cicatrisation",s:28,r:14,k:"cycle",v:"p",risk:2,note:"En néoadjuvant, la chirurgie a de toute façon lieu 3 à 6 semaines après la dernière cure.",lit:[["2","Association avec le trastuzumab liée à davantage de désunions après reconstruction mammaire immédiate : arrêt 4 semaines avant proposé."]]},
+{c:"her2",n:"Trastuzumab emtansine (T-DM1)",b:"Kadcyla®",t:"ADC anti-HER2 + DM1",a:"IV toutes les 3 sem",pk:"t½ ≈ 4 j ; nadir plaquettaire ≈ J8",ae:"Thrombopénie, hémorragies même à plaquettes normales, hépatotoxicité, neuropathie, pneumopathie",stop:"J-21 à J-28 ; plaquettes",res:"J+21 à J+28, cicatrisation acquise",s:21,sp:28,r:21,k:"cycle",v:"p",risk:2,note:"",lit:[["2","Arrêt 4 semaines avant, reprise 3 à 4 semaines après."]]},
+{c:"her2",n:"Trastuzumab déruxtécan (T-DXd)",b:"Enhertu®",t:"ADC anti-HER2 + inhibiteur de topo-I",a:"IV toutes les 3 sem",pk:"t½ ≈ 6 j",ae:"Pneumopathie interstitielle grave, neutropénie, nausées, ↓ FEVG",stop:"J-21 à J-28 ; NFS",res:"J+21 à J+28",s:21,sp:28,r:21,k:"cycle",v:"p",risk:1,note:"Dyspnée ou image interstitielle postopératoire : évoquer la pneumopathie médicamenteuse.",lit:[["2","Éviter dans les 4 semaines autour de la chirurgie (patients opérés exclus des essais)."],["3","Pneumopathie : diagnostic à évoquer en périopératoire, arrêt et corticoïdes."]]},
+{c:"her2",n:"Lapatinib, nératinib",b:"Tyverb®, Nerlynx®",t:"HER2 (± EGFR) ITK",a:"PO quotidien",pk:"t½ ≈ 24 h (lapatinib), 14 h (nératinib)",ae:"Diarrhée (nératinib +++), hépatotoxicité, QT et ↓ FEVG (lapatinib)",stop:"Poursuite possible ou arrêt J-1 à J-3",res:"Dès reprise du transit",s:0,sp:3,r:0,k:"hold",v:"p",risk:1,note:"L'arrêt court reste utile si diarrhée ou déshydratation.",lit:[["2","Pas de signal cicatriciel dans les essais néoadjuvants ni en post-commercialisation : poursuite proposée."]]},
+{c:"her2",n:"Tucatinib",b:"Tukysa®",t:"HER2 ITK",a:"PO 2×/j",pk:"t½ ≈ 8,5 h ; inhibiteur puissant du CYP3A",ae:"Diarrhée, hépatotoxicité ; ↑ créatinine sans baisse réelle du DFG (inhibition de MATE)",stop:"J-3",res:"≥ J+3",s:3,r:3,k:"hold",v:"p",risk:1,note:"Ne pas surinterpréter une créatinine élevée. ↑ exposition au midazolam.",lit:[["2","Protocole de phase II : arrêt 3 à 7 j avant, reprise 3 à 21 j après ; proposition : J-3 / ≥ J+3."]]},
+// CDK
+{c:"cdk",n:"Palbociclib",b:"Ibrance®",t:"CDK4/6",a:"PO 1×/j, 21 j sur 28",pk:"t½ ≈ 29 h",ae:"Neutropénie, anémie, thrombopénie, stomatite",stop:"J-7 (ou fenêtre de 7 j) ; NFS",res:"≈ J+14 à J+21, plaie cicatrisée",s:7,r:14,rp:21,k:"hold",v:"p",risk:1,note:"",lit:[["2","Protocoles PALOMA : arrêt ≥ 7 j avant ; reprise proposée à 3 semaines."],["1","CDK4/6 (immunosuppression) : interruption 2–7 j, reprise à 1–2 semaines."]]},
+{c:"cdk",n:"Ribociclib",b:"Kisqali®",t:"CDK4/6",a:"PO 1×/j, 21 j sur 28",pk:"t½ ≈ 32 h ; inhibiteur du CYP3A",ae:"QT, hépatotoxicité, neutropénie",stop:"J-7 ; ECG et NFS",res:"≈ J+14 à J+21",s:7,r:14,rp:21,k:"hold",v:"p",risk:1,note:"QT : prudence avec les antiémétiques.",lit:[["2","Arrêt 7 j avant, reprise à 3 semaines si cicatrisé."]]},
+{c:"cdk",n:"Abémaciclib",b:"Verzenios®",t:"CDK4/6",a:"PO 2×/j en continu",pk:"t½ ≈ 18 h, métabolites actifs",ae:"Diarrhée, neutropénie, thromboses veineuses, hépatotoxicité, pneumopathie",stop:"J-7",res:"≥ J+14",s:7,r:14,k:"hold",v:"p",risk:2,note:"Risque thromboembolique : thromboprophylaxie bien conduite.",lit:[["2","Protocoles d'essais : arrêt ≥ 7 j avant, reprise ≥ 14 j après."]]},
+// PARP
+{c:"parp",n:"Olaparib",b:"Lynparza®",t:"PARP1/2",a:"PO 2×/j",pk:"t½ ≈ 15 h",ae:"Anémie, neutropénie, thrombopénie, SMD/LAM, pneumopathie",stop:"J-3",res:"≈ J+10 à J+14",s:3,r:10,rp:14,k:"hold",v:"p",risk:1,note:"",lit:[["2","Protocoles de phase II–III : arrêt 3 j avant, reprise ≈ 10 j après (+ 7 j si cicatrisation insuffisante)."]]},
+{c:"parp",n:"Rucaparib",b:"Rubraca®",t:"PARP1/2",a:"PO 2×/j",pk:"t½ ≈ 26 h",ae:"Hépatotoxicité, ↑ créatinine, cytopénies",stop:"J-3",res:"≈ J+10 à J+14",s:3,r:10,rp:14,k:"hold",v:"p",risk:1,note:"",lit:[["2","Par analogie avec l'olaparib."]]},
+{c:"parp",n:"Niraparib",b:"Zejula®",t:"PARP1/2",a:"PO 1×/j",pk:"t½ ≈ 36 h",ae:"Thrombopénie fréquente et précoce, HTA, PRES, SMD/LAM",stop:"J-5 à J-7 ; plaquettes",res:"≈ J+10 à J+14",s:5,sp:7,r:10,rp:14,k:"hold",v:"p",risk:2,note:"PA préopératoire.",lit:[]},
+{c:"parp",n:"Talazoparib",b:"Talzenna®",t:"PARP1/2",a:"PO 1×/j",pk:"t½ ≈ 90 h",ae:"Anémie fréquente, neutropénie, thrombopénie",stop:"J-3 à J-7 ; NFS",res:"≈ J+10 à J+14",s:3,sp:7,r:10,rp:14,k:"hold",v:"p",risk:1,note:"Demi-vie longue : la limite haute paraît plus cohérente.",lit:[["2","Paramètres identiques à l'olaparib proposés par analogie."]]},
+// PI3K/mTOR
+{c:"pi3k",n:"Évérolimus",b:"Afinitor®",t:"mTORC1",a:"PO 1×/j",pk:"t½ ≈ 30 h",ae:"Défaut de cicatrisation, stomatite, pneumopathie non infectieuse, infections, hyperglycémie, dyslipidémie",stop:"≥ J-7 (J-10 selon certaines revues)",res:"≥ J+14 à J+21, plaie cicatrisée",s:7,sp:10,r:14,rp:21,k:"hold",v:"l",risk:3,note:"Interactions CYP3A (azolés).",lit:[["2","La notice mentionne le défaut de cicatrisation et un arrêt 1 semaine avant, reprise à 2 semaines."],["1","Inhibiteurs de mTOR : arrêt ≥ 1 semaine avant, reprise à 2–4 semaines."],["4","Arrêt 7–10 j avant, reprise ≥ 3 semaines après."]]},
+{c:"pi3k",n:"Temsirolimus",b:"Torisel®",t:"mTORC1",a:"IV hebdomadaire",pk:"t½ ≈ 17 h ; sirolimus ≈ 55 h",ae:"Identiques à l'évérolimus ; hypersensibilité",stop:"J-7 à J-10",res:"≥ J+14 à J+21",s:7,sp:10,r:14,rp:21,k:"hold",v:"p",risk:3,note:"",lit:[["4","Classe des inhibiteurs de mTOR : 7–10 j avant, ≥ 3 semaines après."]]},
+{c:"pi3k",n:"Alpélisib",b:"Piqray®",t:"PI3Kα",a:"PO 1×/j avec repas",pk:"t½ ≈ 8–9 h",ae:"Hyperglycémie fréquente, acidocétose (y compris euglycémique sous iSGLT2), rash, diarrhée",stop:"Divergent : poursuite [2] ou arrêt J-1 à J-3 si jeûne prolongé",res:"Alimentation normale et glycémie contrôlée",s:0,sp:3,r:0,k:"hold",v:"p",risk:1,note:"En réanimation ou jeûne prolongé, l'arrêt court paraît plus sûr ; arrêter aussi l'iSGLT2.",lit:[["2","Aucune complication chirurgicale retrouvée : poursuite proposée, avec contrôle glycémique strict."]]},
+{c:"pi3k",n:"Capivasertib",b:"Truqap®",t:"AKT1–3",a:"PO 2×/j, 4 j sur 7",pk:"t½ ≈ 8 h",ae:"Hyperglycémie, diarrhée, rash",stop:"Divergent : J-2 (demi-vie) à J-28 [2]",res:"J+3 à J+28 selon l'approche",s:2,sp:28,r:3,rp:28,k:"hold",v:"p",risk:1,note:"Écart majeur entre la logique pharmacocinétique et la proposition prudente de la revue : à trancher avec l'oncologue.",lit:[["2","Arrêt 4 semaines avant et après (patients opérés exclus de CAPItello-291 ; défaut de cicatrisation cité dans la notice)."]]},
+// misc
+{c:"misc",n:"Sotorasib, adagrasib",b:"Lumykras®, Krazati®",t:"KRAS G12C",a:"PO",pk:"t½ ≈ 5 h (sotorasib) ; ≈ 23 h (adagrasib, inhibiteur puissant du CYP3A)",ae:"Hépatotoxicité, diarrhée, pneumopathie ; QT (adagrasib)",stop:"J-1 (sotorasib), J-3 (adagrasib)",res:"Dès reprise alimentaire",s:1,sp:3,r:3,k:"hold",v:"p",risk:1,note:"",lit:[]},
+{c:"misc",n:"Capmatinib, tépotinib",b:"Tabrecta®, Tepmetko®",t:"MET (exon 14)",a:"PO",pk:"t½ ≈ 6,5 h ; ≈ 32 h",ae:"Œdèmes, pneumopathie, hépatotoxicité ; ↑ créatinine sans baisse du DFG",stop:"J-1 (capmatinib), J-3 (tépotinib)",res:"Dès reprise alimentaire",s:1,sp:3,r:3,k:"hold",v:"p",risk:1,note:"",lit:[]},
+{c:"misc",n:"Selpercatinib",b:"Retsevmo®",t:"RET",a:"PO 2×/j",pk:"t½ ≈ 32 h",ae:"HTA, QT, hépatotoxicité, hémorragies, défaut de cicatrisation, épanchements chyleux",stop:"≥ J-7",res:"≥ J+14 et plaie cicatrisée",s:7,r:14,k:"hold",v:"v",risk:3,note:"",lit:[["6","Notice : au moins 7 jours avant, au moins 2 semaines après."]]},
+{c:"misc",n:"Pralsétinib",b:"Gavreto®",t:"RET",a:"PO 1×/j",pk:"t½ ≈ 15 h",ae:"Pneumopathie, HTA, hépatotoxicité, hémorragies, défaut de cicatrisation",stop:"≥ J-5",res:"≥ J+14 et plaie cicatrisée",s:5,r:14,k:"hold",v:"l",risk:3,note:"Disponibilité en France à vérifier.",lit:[]},
+{c:"misc",n:"Erdafitinib, pémigatinib, futibatinib",b:"Balversa®, Pemazyre®, Lytgobi®",t:"FGFR1–4",a:"PO",pk:"t½ ≈ 59 h ; ≈ 15 h ; ≈ 3 h",ae:"Hyperphosphatémie, décollement séreux rétinien, onycholyse, stomatite",stop:"J-1 (futibatinib) à J-5 (erdafitinib)",res:"Dès reprise alimentaire",s:1,sp:5,r:3,k:"hold",v:"p",risk:1,note:"Phosphorémie et calcémie préopératoires.",lit:[]},
+// BCR
+{c:"bcr",n:"Imatinib",b:"Glivec® et génériques",t:"BCR-ABL, KIT, PDGFR",a:"PO 1×/j avec repas",pk:"t½ ≈ 18 h ; métabolite ≈ 40 h",ae:"Œdèmes, cytopénies, hépatotoxicité, hémorragies digestives (GIST)",stop:"J-1 à J-2",res:"Dès alimentation orale",s:1,sp:2,r:2,k:"hold",v:"p",risk:1,note:"",lit:[["5","Pratique courante : 1–2 semaines, mais le risque cicatriciel concerne surtout les agents anti-angiogéniques ; aucun seuil validé."]]},
+{c:"bcr",n:"Dasatinib",b:"Sprycel®",t:"BCR-ABL, SRC",a:"PO 1×/j",pk:"t½ ≈ 3–5 h",ae:"Dysfonction plaquettaire et hémorragies, thrombopénie, épanchements pleuraux, HTAP, QT",stop:"J-2 ; plaquettes",res:"J+1 à J+3 si hémostase acquise",s:2,r:2,k:"hold",v:"p",risk:2,note:"Rechercher un épanchement pleural avant chirurgie thoracique ou abdominale haute.",lit:[["5","Dysfonction plaquettaire, lésion endothéliale, QT et interactions bien documentés, sans seuil périopératoire validé."]]},
+{c:"bcr",n:"Nilotinib, bosutinib, asciminib",b:"Tasigna®, Bosulif®, Scemblix®",t:"BCR-ABL",a:"PO",pk:"t½ ≈ 17 h ; ≈ 34 h ; ≈ 5–9 h",ae:"QT, hyperglycémie, événements artériels, pancréatite (nilotinib) ; diarrhée, hépatotoxicité (bosutinib) ; pancréatite, HTA (asciminib)",stop:"J-1 à J-3",res:"Dès alimentation orale",s:1,sp:3,r:2,k:"hold",v:"p",risk:1,note:"Nilotinib : ECG, K⁺, Mg²⁺.",lit:[["5","Complications thrombotiques propres à certains ITK et interactions médicamenteuses à anticiper."]]},
+{c:"bcr",n:"Ponatinib",b:"Iclusig®",t:"BCR-ABL (dont T315I), VEGFR, FGFR, KIT",a:"PO 1×/j",pk:"t½ ≈ 24 h",ae:"Occlusions artérielles, thromboses veineuses, HTA, insuffisance cardiaque, hémorragies, défaut de cicatrisation",stop:"≥ J-7",res:"≥ J+14 et plaie cicatrisée",s:7,r:14,k:"hold",v:"v",risk:3,note:"Profil vasculaire d'un anti-VEGFR.",lit:[["6","Notice : au moins 1 semaine avant, au moins 2 semaines après."]]},
+{c:"bcr",n:"Avapritinib",b:"Ayvakyt®",t:"KIT D816V, PDGFRA D842V",a:"PO 1×/j à jeun",pk:"t½ ≈ 32–57 h",ae:"Hémorragies intracrâniennes, troubles cognitifs, œdèmes, cytopénies",stop:"J-5 à J-7",res:"Après stabilité neurologique et hémostase",s:5,sp:7,r:7,k:"hold",v:"p",risk:3,note:"Céphalée ou altération de conscience : imagerie cérébrale.",lit:[]},
+{c:"bcr",n:"Riprétinib",b:"Qinlock®",t:"KIT, PDGFRA",a:"PO 1×/j",pk:"t½ ≈ 15 h",ae:"Syndrome main-pied, HTA, dysfonction cardiaque, carcinomes cutanés, défaut de cicatrisation",stop:"≥ J-7",res:"≥ J+14 et plaie cicatrisée",s:7,r:14,k:"hold",v:"l",risk:3,note:"",lit:[]},
+// BTK
+{c:"btk",n:"Ibrutinib",b:"Imbruvica®",t:"BTK (covalent)",a:"PO 1×/j",pk:"t½ ≈ 4–6 h ; effet prolongé (liaison irréversible)",ae:"Hémorragies, FA, HTA, arythmies ventriculaires, infections",stop:"J-3 à J-7 selon le geste",res:"J+3 à J+7 selon l'hémostase",s:3,sp:7,r:3,rp:7,k:"hold",v:"v",risk:3,note:"Hémorragie majeure 3,1 % sous ibrutinib seul, 4,4 % avec antiagrégant, 6,1 % avec anticoagulant (notice). Pas d'AVK.",lit:[["6","Notice : envisager l'arrêt au moins 3 à 7 j avant et après selon la chirurgie et le risque hémorragique."],["1","Risque hémorragique indépendant de la numération plaquettaire ; reprise après 3 à 7 j."]]},
+{c:"btk",n:"Zanubrutinib",b:"Brukinsa®",t:"BTK (covalent)",a:"PO 1×/j ou 2×/j",pk:"t½ ≈ 2–4 h",ae:"Hémorragies, FA plus rare, infections, cytopénies",stop:"J-3 à J-7",res:"J+3 à J+7",s:3,sp:7,r:3,rp:7,k:"hold",v:"v",risk:3,note:"Pas d'AVK associé.",lit:[["6","RCP : envisager l'arrêt 3 à 7 j avant et après selon le geste."]]},
+{c:"btk",n:"Acalabrutinib, pirtobrutinib",b:"Calquence®, Jaypirca®",t:"BTK (covalent ; non covalent)",a:"PO",pk:"t½ ≈ 1 h, métabolite 7 h (acalabrutinib) ; ≈ 20 h (pirtobrutinib)",ae:"Hémorragies, FA, céphalées (acalabrutinib), infections",stop:"J-3 à J-7",res:"J+3 à J+7",s:3,sp:7,r:3,rp:7,k:"hold",v:"l",risk:3,note:"Acalabrutinib gélules : absorption diminuée par les IPP.",lit:[]},
+{c:"btk",n:"Vénétoclax",b:"Venclyxto®",t:"BCL-2",a:"PO 1×/j, titration sur 5 sem",pk:"t½ ≈ 26 h ; substrat CYP3A4",ae:"Syndrome de lyse tumorale (titration), neutropénie, infections",stop:"J-1 à J-3",res:"Après interruption prolongée ou en titration : retitrer selon le RCP",s:1,sp:3,r:3,k:"hold",v:"p",risk:1,note:"Azolés postopératoires : réduire fortement la dose.",lit:[]},
+// JAK
+{c:"jak",n:"Ruxolitinib",b:"Jakavi®",t:"JAK1/2",a:"PO 2×/j",pk:"t½ ≈ 3 h",ae:"Cytopénies, infections (zona, tuberculose, LEMP)",stop:"Ne pas arrêter brutalement ; poursuivre jusqu'au matin si possible",res:"Le plus tôt possible (sonde si besoin)",s:0,r:0,k:"none",v:"l",risk:1,note:"Syndrome de sevrage : retour des symptômes, splénomégalie, pseudo-choc, rebond de GVH.",lit:[["1","Anti-JAK : interruption 2–7 j et reprise à 1–2 semaines selon cette revue, ce qui s'oppose au risque de sevrage ; décroissance plutôt qu'arrêt sec."]]},
+{c:"jak",n:"Fédratinib, momélotinib",b:"Inrebic®, Omjjara®",t:"JAK2 ; JAK1/2 et ACVR1",a:"PO 1×/j",pk:"t½ ≈ 41 h (fédratinib) ; ≈ 4–8 h (momélotinib)",ae:"Encéphalopathie de Gayet-Wernicke (fédratinib), troubles digestifs, cytopénies",stop:"J-1 à J-3 ; pas d'arrêt brutal",res:"Le plus tôt possible",s:1,sp:3,r:1,k:"hold",v:"p",risk:1,note:"Fédratinib : thiamine systématique en périopératoire, surtout si jeûne ou nutrition artificielle.",lit:[]},
+{c:"jak",n:"Midostaurine, giltéritinib, quizartinib",b:"Rydapt®, Xospata®, Vanflyta®",t:"FLT3",a:"PO",pk:"t½ ≈ 20 h avec métabolites très longs ; ≈ 113 h ; ≈ 73 h",ae:"QT (quizartinib +++), syndrome de différenciation, PRES, pancréatite",stop:"J-3 à J-7, avec l'hématologue",res:"Avec l'hématologue",s:3,sp:7,r:3,k:"hold",v:"p",risk:1,note:"ECG ; interactions avec les azolés.",lit:[]},
+{c:"jak",n:"Ivosidénib",b:"Tibsovo®",t:"IDH1 muté",a:"PO 1×/j",pk:"t½ ≈ 93 h",ae:"Syndrome de différenciation, QT, neuropathie",stop:"J-5 à J-7",res:"Dès reprise alimentaire",s:5,sp:7,r:3,k:"hold",v:"p",risk:1,note:"",lit:[]},
+// Myeloma
+{c:"myel",n:"Lénalidomide, pomalidomide, thalidomide",b:"Revlimid®, Imnovid®, Thalidomide®",t:"Céréblon",a:"PO, 21 j sur 28 (continu pour thalidomide)",pk:"t½ ≈ 3 h ; ≈ 7,5 h ; ≈ 6 h",ae:"Thromboses veineuses et artérielles, cytopénies, neuropathie (thalidomide)",stop:"J-1 à J-7",res:"Après mobilisation, sous thromboprophylaxie",s:1,sp:7,r:3,k:"hold",v:"p",risk:2,note:"Risque thromboembolique cumulé avec la chirurgie : prophylaxie systématique.",lit:[]},
+{c:"myel",n:"Bortézomib, carfilzomib",b:"Velcade® et génériques, Kyprolis®",t:"Protéasome",a:"SC ou IV, J1 J8 J15",pk:"t½ 40–190 h (bortézomib, doses répétées) ; < 1 h (carfilzomib)",ae:"Neuropathie dysautonomique, thrombopénie cyclique, zona (bortézomib) ; HTA, insuffisance cardiaque, IRA, MAT (carfilzomib)",stop:"Hors jours d'administration, idéalement fin de cycle",res:"Dès cicatrisation",s:7,r:7,k:"cycle",v:"p",risk:1,note:"Hypotension à l'induction sous bortézomib. Maintenir la prophylaxie anti-zona.",lit:[]},
+// mAbs
+{c:"mab",n:"Rituximab, obinutuzumab",b:"MabThera® et biosimilaires, Gazyvaro®",t:"CD20",a:"IV ou SC",pk:"t½ ≈ 22 j ; ≈ 28–36 j",ae:"Hypogammaglobulinémie, infections, réactivation VHB, neutropénie tardive",stop:"Fin d'intervalle",res:"Dès cicatrisation",s:21,r:14,k:"cycle",v:"p",risk:1,note:"Déplétion B de 6 à 12 mois : risque infectieux postopératoire.",lit:[["1","Anti-CD20 cités parmi les immunomodulateurs augmentant le risque infectieux postopératoire."]]},
+{c:"mab",n:"Daratumumab, isatuximab",b:"Darzalex® (IV, SC), Sarclisa®",t:"CD38",a:"IV ou SC",pk:"t½ ≈ 18 j (daratumumab)",ae:"Réactions à la perfusion, infections ; panagglutination en RAI et Coombs indirect jusqu'à ≈ 6 mois",stop:"Pas d'arrêt pour l'hémostase",res:"Selon protocole",s:0,r:0,k:"none",v:"l",risk:1,note:"Prévenir l'EFS avant le bilan prétransfusionnel ; phénotype étendu fait avant la 1ʳᵉ dose. Anticiper le délai de délivrance des CGR.",lit:[]},
+{c:"mab",n:"Bispécifiques engageurs de lymphocytes T",b:"Téclistamab, elranatamab, talquetamab, glofitamab, épcoritamab, mosunétuzumab, blinatumomab, tarlatamab",t:"CD3 × BCMA, GPRC5D, CD20, CD19 ou DLL3",a:"SC ou IV avec escalade",pk:"t½ de quelques heures à plusieurs semaines",ae:"Syndrome de relargage cytokinique, ICANS, infections sévères, hypogammaglobulinémie",stop:"Hors escalade ; fin d'intervalle",res:"Avec l'hématologue ; retitration si interruption prolongée",s:14,r:14,k:"cycle",v:"p",risk:1,note:"Fièvre postopératoire : SRC tardif ou infection opportuniste.",lit:[["3","Toxicités des nouvelles thérapies à reconnaître en périopératoire."]]},
+// ADC
+{c:"adc",n:"Sacituzumab govitécan",b:"Trodelvy®",t:"Trop-2 + SN-38",a:"IV J1 J8, toutes les 3 sem",pk:"t½ ≈ 16 h ; SN-38 ≈ 18 h",ae:"Neutropénie fébrile, diarrhée sévère",stop:"≈ J-28 ; NFS",res:"≈ J+28",s:14,sp:28,r:28,k:"cycle",v:"p",risk:1,note:"UGT1A1*28 homozygote : toxicité majorée.",lit:[["2","Arrêt 4 semaines avant et après (critères d'exclusion d'ASCENT)."]]},
+{c:"adc",n:"Enfortumab védotine",b:"Padcev®",t:"Nectine-4 + MMAE",a:"IV J1 J8 (± pembrolizumab)",pk:"t½ ≈ 3,6 j",ae:"Hyperglycémie et acidocétose, toxidermies graves, neuropathie, pneumopathie",stop:"Fin de cycle (≈ J-21 à J-28) ; glycémie",res:"≈ J+21 à J+28",s:14,sp:28,r:21,k:"cycle",v:"p",risk:1,note:"",lit:[["2","ADC : 4 semaines avant, 3–4 semaines après, par analogie."]]},
+{c:"adc",n:"Brentuximab védotine",b:"Adcetris®",t:"CD30 + MMAE",a:"IV toutes les 3 sem",pk:"t½ ≈ 4–6 j",ae:"Neuropathie, neutropénie, pancréatite, LEMP",stop:"Fin de cycle",res:"Dès cicatrisation",s:21,r:14,k:"cycle",v:"p",risk:1,note:"",lit:[]},
+// ICI
+{c:"ici",n:"Anti-PD-1, anti-PD-L1, anti-CTLA-4",b:"Nivolumab, pembrolizumab, atézolizumab, durvalumab, cémiplimab, ipilimumab…",t:"PD-1, PD-L1, CTLA-4",a:"IV toutes les 2 à 6 sem",pk:"t½ ≈ 2–4 sem",ae:"Insuffisance surrénalienne, hypophysite, dysthyroïdie, diabète insulinopénique, myocardite, pneumopathie, hépatite, colite",stop:"Poursuite possible",res:"Poursuite",s:0,r:0,k:"none",v:"p",risk:1,note:"Bilan préopératoire : cortisol, TSH, glycémie ; troponine si doute. Hypotension réfractaire : hydrocortisone.",lit:[["2","Pas d'effet démontré sur la cicatrisation : poursuite du pembrolizumab proposée."],["3","Toxicités immunes : rôle de l'anesthésiste dans le diagnostic précoce."],["1","Données périopératoires limitées pour les inhibiteurs de checkpoints."]]}
+];
+
+const B={
+"Bévacizumab":"PA (HTA contrôlée avant l'intervention) ; protéinurie à la BU, RPCU si ≥ 2+ ; NFS, créatinine ; rechercher une plaie non cicatrisée, une fistule ou des signes de perforation ; thromboprophylaxie adaptée (risque de TVP accru).",
+"Aflibercept IV":"PA ; protéinurie (BU ± RPCU) ; NFS (neutropénie liée au FOLFIRI) ; ionogramme et créatinine si diarrhée ; thromboprophylaxie adaptée.",
+"Ramucirumab":"PA ; protéinurie ; NFS ; si cirrhose : bilan hépatique, TP, albumine, score de Child-Pugh et recherche d'ascite.",
+"Sunitinib":"PA ; ECG (QTc) ; TSH ; NFS avec plaquettes ; bilan hépatique ; glycémie (hypoglycémies chez le diabétique) ; protéinurie ; ETT si facteurs de risque cardiaques ou symptômes (dysfonction VG).",
+"Sorafénib":"PA ; ECG (QTc), K⁺, Mg²⁺ ; bilan hépatique ; NFS, TP (cirrhose fréquente) ; ETT ou avis cardiologique si coronaropathie (ischémie décrite).",
+"Pazopanib":"Bilan hépatique (transaminases, bilirubine) ; ECG (QTc), K⁺, Mg²⁺ ; PA ; TSH ; protéinurie ; ETT si facteurs de risque ou symptômes.",
+"Axitinib":"PA ; TSH ; protéinurie ; bilan hépatique. Si association à une immunothérapie : voir l'annexe (cortisol, TSH, glycémie).",
+"Cabozantinib":"PA ; protéinurie ; TSH ; calcémie, K⁺, Mg²⁺ ; bilan hépatique ; état buccodentaire (ostéonécrose de la mâchoire) ; ETT si symptômes d'insuffisance cardiaque.",
+"Lenvatinib":"PA (HTA fréquente et sévère) ; protéinurie ; calcémie, K⁺, Mg²⁺ ; ECG (QTc) ; TSH ; bilan hépatique ; ETT si symptômes ; état buccodentaire.",
+"Régorafénib":"Bilan hépatique complet et récent (hépatotoxicité en encadré de la notice) ; PA ; NFS, TP.",
+"Tivozanib":"PA ; protéinurie ; TSH ; rechercher des signes de PRES (céphalée, troubles visuels).",
+"Fruquintinib":"PA ; protéinurie ; bilan hépatique ; NFS.",
+"Vandétanib":"ECG (QTc) indispensable ; K⁺, calcémie, Mg²⁺ ; TSH ; PA ; liste exhaustive des médicaments allongeant le QT à éviter en périopératoire.",
+"Nintédanib":"Bilan hépatique ; NFS (docétaxel associé) ; TP.",
+"Cétuximab":"Mg²⁺, K⁺, calcémie (hypomagnésémie fréquente) ; antécédent de réaction à la perfusion ou d'allergie à la viande rouge (anticorps anti-α-gal).",
+"Panitumumab":"Mg²⁺, K⁺, calcémie ; état cutané au site opératoire.",
+"Amivantamab":"Albumine ; état cutané ; imagerie thoracique récente ou symptômes (pneumopathie) ; plan écrit de gestion de l'anticoagulation prophylactique si association au lazertinib.",
+"Osimertinib":"ECG (QTc), K⁺, Mg²⁺ ; ETT si facteurs de risque ou symptômes (dysfonction VG décrite) ; NFS ; imagerie thoracique récente (pneumopathie interstitielle), surtout avant chirurgie thoracique.",
+"Erlotinib, géfitinib":"Bilan hépatique ; imagerie thoracique si symptômes respiratoires ; ionogramme si diarrhée.",
+"Afatinib, dacomitinib":"Ionogramme, créatinine, évaluation de la volémie (diarrhée) ; bilan hépatique.",
+"Alectinib":"ECG (fréquence cardiaque, bradycardie) ; CPK ; bilan hépatique ; NFS (anémie hémolytique décrite).",
+"Brigatinib":"PA, fréquence cardiaque ; glycémie ; CPK, lipase ; SpO₂ de référence.",
+"Lorlatinib":"ECG (PR, BAV) ; bilan lipidique ; évaluation cognitive et de l'humeur de référence ; revue des interactions CYP3A (inducteur).",
+"Crizotinib":"ECG (fréquence cardiaque, QTc), K⁺, Mg²⁺ ; bilan hépatique ; NFS.",
+"Entrectinib, larotrectinib":"Bilan hépatique ; ECG (QTc) et ETT si symptômes d'insuffisance cardiaque (entrectinib) ; évaluation neurologique et cognitive de référence.",
+"Dabrafénib + tramétinib":"ETT (FEVG) récente : surveillance prévue par la notice ; ECG ; NFS ; glycémie ; température et contexte de fièvre récente.",
+"Encorafénib + binimétinib":"ETT (FEVG) récente ; ECG (QTc), K⁺, Mg²⁺ ; CPK ; bilan hépatique.",
+"Vémurafénib + cobimétinib":"ECG (QTc), K⁺, Mg²⁺ ; ETT (FEVG, cobimétinib) ; bilan hépatique ; CPK.",
+"Trastuzumab":"ETT (FEVG) récente : surveillance trimestrielle habituelle sous traitement ; ECG.",
+"Pertuzumab (± trastuzumab)":"ETT (FEVG) récente ; ionogramme si diarrhée.",
+"Trastuzumab emtansine (T-DM1)":"NFS avec plaquettes (nadir ≈ J8) ; bilan hépatique ; ETT (FEVG).",
+"Trastuzumab déruxtécan (T-DXd)":"NFS ; ETT (FEVG) ; imagerie thoracique récente et recherche de symptômes respiratoires (pneumopathie interstitielle).",
+"Lapatinib, nératinib":"ECG (QTc) et ETT (FEVG) pour le lapatinib ; bilan hépatique ; ionogramme, créatinine et volémie si diarrhée.",
+"Tucatinib":"Bilan hépatique ; créatinine à interpréter avec prudence (cystatine C si doute) ; revue des interactions CYP3A (inhibiteur puissant).",
+"Palbociclib":"NFS (PNN ≥ 1 G/L avant chirurgie programmée).",
+"Ribociclib":"ECG (QTc), K⁺, Mg²⁺ ; bilan hépatique ; NFS.",
+"Abémaciclib":"NFS ; bilan hépatique ; ionogramme et volémie (diarrhée) ; créatinine (cystatine C si doute) ; plan de thromboprophylaxie.",
+"Olaparib":"NFS (anémie) ; créatinine (adaptation de dose).",
+"Rucaparib":"NFS ; bilan hépatique ; créatinine.",
+"Niraparib":"NFS avec plaquettes ; PA.",
+"Talazoparib":"NFS (Hb, transfusion anticipée si besoin) ; créatinine.",
+"Évérolimus":"Glycémie ; bilan lipidique ; NFS ; créatinine et protéinurie ; imagerie thoracique si symptômes (pneumopathie non infectieuse) ; examen buccal (stomatite).",
+"Temsirolimus":"Glycémie ; bilan lipidique ; NFS ; créatinine ; prémédication anti-H1 à prévoir si une perfusion est programmée.",
+"Alpélisib":"Glycémie à jeun et HbA1c ; cétonémie si jeûne prolongé ou iSGLT2 ; protocole d'insulinothérapie périopératoire prêt.",
+"Capivasertib":"Glycémie à jeun et HbA1c ; protocole d'insulinothérapie si besoin.",
+"Sotorasib, adagrasib":"Bilan hépatique ; ECG (QTc), K⁺, Mg²⁺ pour l'adagrasib ; revue des interactions CYP3A.",
+"Capmatinib, tépotinib":"Bilan hépatique ; albumine et œdèmes ; imagerie thoracique si symptômes ; créatinine (cystatine C si doute).",
+"Selpercatinib":"PA ; ECG (QTc), K⁺, Mg²⁺ ; bilan hépatique ; NFS ; TSH.",
+"Pralsétinib":"PA ; bilan hépatique ; NFS ; CPK ; imagerie thoracique si symptômes.",
+"Erdafitinib, pémigatinib, futibatinib":"Phosphorémie, calcémie ; bilan hépatique.",
+"Imatinib":"NFS ; bilan hépatique ; poids, œdèmes, recherche d'épanchements ; ETT si symptômes d'insuffisance cardiaque.",
+"Dasatinib":"NFS avec plaquettes ; radiographie ou échographie pleurale (épanchements) ; ETT si dyspnée (HTAP) ; ECG (QTc).",
+"Nilotinib, bosutinib, asciminib":"ECG (QTc), K⁺, Mg²⁺ (nilotinib) ; glycémie ; lipase ; bilan hépatique ; NFS ; évaluation artérielle (nilotinib : événements vasculaires occlusifs).",
+"Ponatinib":"PA ; ETT (FEVG) ; ECG ; évaluation artérielle (coronaires, carotides, membres) ; bilan hépatique ; lipase.",
+"Avapritinib":"NFS avec plaquettes (risque hémorragique intracrânien accru en cas de thrombopénie) ; examen neurologique de référence.",
+"Riprétinib":"PA ; ETT (FEVG), prévue par la notice avant et pendant le traitement ; examen cutané.",
+"Ibrutinib":"NFS avec plaquettes ; ECG (FA) ; PA ; inventaire des antiagrégants et anticoagulants ; pas d'AVK associé.",
+"Zanubrutinib":"NFS ; ECG ; inventaire des antiagrégants et anticoagulants.",
+"Acalabrutinib, pirtobrutinib":"NFS ; ECG ; inventaire des antiagrégants et anticoagulants.",
+"Vénétoclax":"NFS ; si reprise en titration : K⁺, phosphore, calcémie, acide urique, créatinine (lyse tumorale) ; revue des interactions CYP3A (azolés).",
+"Ruxolitinib":"NFS ; bilan infectieux selon le contexte ; plan écrit de continuité (administration par sonde ou décroissance).",
+"Fédratinib, momélotinib":"Dosage de la thiamine et supplémentation ; bilan hépatique ; amylase, lipase ; NFS.",
+"Midostaurine, giltéritinib, quizartinib":"ECG (QTc), K⁺, Mg²⁺ ; NFS ; bilan hépatique ; revue des interactions CYP3A (azolés).",
+"Ivosidénib":"ECG (QTc), K⁺, Mg²⁺ ; NFS.",
+"Lénalidomide, pomalidomide, thalidomide":"NFS ; créatinine (lénalidomide) ; antécédents thromboemboliques ; plan de thromboprophylaxie pharmacologique.",
+"Bortézomib, carfilzomib":"NFS avec plaquettes (nadir cyclique) ; PA couchée et debout (dysautonomie sous bortézomib) ; ETT, PA et créatinine sous carfilzomib.",
+"Rituximab, obinutuzumab":"NFS ; dosage des IgG (hypogammaglobulinémie) ; statut VHB connu et prophylaxie en cours.",
+"Daratumumab, isatuximab":"RAI anticipée en prévenant l'EFS du traitement ; carte ou phénotype étendu fait avant la 1ʳᵉ dose ; réserver les CGR plus tôt que d'habitude ; NFS.",
+"Bispécifiques engageurs de lymphocytes T":"NFS ; IgG ; CRP et contexte fébrile ; évaluation neurologique de référence (ICANS) ; statut infectieux et prophylaxies en cours.",
+"Sacituzumab govitécan":"NFS (PNN) ; ionogramme, créatinine et volémie (diarrhée).",
+"Enfortumab védotine":"Glycémie et HbA1c ; état cutané.",
+"Brentuximab védotine":"NFS ; évaluation de la neuropathie ; lipase si douleur abdominale.",
+"Anti-PD-1, anti-PD-L1, anti-CTLA-4":"Cortisol à 8 h (± ACTH) ; TSH, T4 ; glycémie ; bilan hépatique ; ECG et troponine si doute de myocardite ; imagerie thoracique si symptômes."
+};
+
+const FAM={cib:"Thérapies ciblées",chi:"Chimiothérapies cytotoxiques",hor:"Hormonothérapies et traitements endocriniens",aut:"Autres traitements systémiques"};
+Object.values(C).forEach(c=>{if(!c.f)c.f='cib'});
+C.ici.f='aut'; C.ici.n="Inhibiteurs de points de contrôle immunitaires"; C.ici.d="Immunothérapie. La revue de chirurgie mammaire [2] ne retrouve pas d'effet sur la cicatrisation et propose de poursuivre ; la revue d'Anesthesia & Analgesia [3] détaille les toxicités immunes à reconnaître en périopératoire.";
+C.vegfab.r="≥ 5–6 semaines avant (TNCD), ≥ 4 semaines après";
+C.vegfab.d="Neutralisent le VEGF ou son récepteur. Demi-vies longues. Risque maximal pour la cicatrisation et les anastomoses. Le Thésaurus national de cancérologie digestive exige ≥ 5–6 semaines (2 demi-vies) entre le dernier bévacizumab et une hépatectomie [7], plus que la notice (28 jours) [6]. Revue systématique neurochirurgicale : ≥ 4 semaines avant, 2 à 4 semaines après [1].";
+
+Object.assign(C,{
+anthra:{f:'chi',n:"Anthracyclines",r:"Fin d'intervalle, hors nadir ; bilan cardiaque (ESC)",d:"Cardiotoxicité cumulative, parfois révélée des années plus tard. L'ESC 2022 recommande ETT et biomarqueurs (troponine, peptides natriurétiques) avant, pendant et après le traitement [11]. L'effet dépresseur myocardique des anesthésiques peut aggraver une cardiotoxicité post-chimiothérapie [18]. Délai : règle générale des cytotoxiques (≥ 4 semaines et neutropénie corrigée [2])."},
+alky:{f:'chi',n:"Alkylants",r:"Fin d'intervalle, hors nadir",d:"Pas de délai spécifique dans les recommandations : règle générale des cytotoxiques [2]. Points anesthésiques propres à chaque molécule (pseudocholinestérase, cystite hémorragique, encéphalopathie, tubulopathie). Les conditionnements de greffe imposent des produits sanguins irradiés [9]."},
+neuro:{f:'chi',n:"Chimiothérapies des tumeurs cérébrales",r:"Hors nadir ; plaquettes ≥ 100 G/L en neurochirurgie",d:"Témozolomide, nitrosourées et procarbazine. Données périopératoires rares : une série de cas suggère que la poursuite du témozolomide et de la lomustine autour d'une reprise chirurgicale peut être acceptable [22]. Le seuil plaquettaire de 100 G/L recommandé en neurochirurgie [10] est souvent le facteur limitant (thrombopénies prolongées)."},
+plat:{f:'chi',n:"Sels de platine",r:"4–6 semaines avant une chirurgie majeure (TNCD, FLOT)",d:"Le TNCD fixe un délai de 4 à 6 semaines entre la fin de la chimiothérapie et l'hépatectomie, et une chimiothérapie postopératoire au plus tard 4 à 6 semaines après [7]. Dans le cancer gastrique (FLOT, recommandé par l'ESMO), les protocoles prévoient la chirurgie 4 à 6 semaines après la dernière cure [17]. Néphrotoxicité (cisplatine) et syndrome d'obstruction sinusoïdale (oxaliplatine) à intégrer au plan anesthésique."},
+antim:{f:'chi',n:"Antimétabolites",r:"Selon la molécule : de la poursuite au délai de protocole",d:"Groupe hétérogène. Recommandations françaises applicables : dépistage du déficit en DPD avant fluoropyrimidines [8] et produits sanguins irradiés après analogues des purines [9]. Le pémétrexed impose une gestion des AINS selon le RCP [20]."},
+fuseau:{f:'chi',n:"Poisons du fuseau",r:"Fin d'intervalle, hors nadir",d:"Taxanes, vinca-alcaloïdes, éribuline. Délai : règle générale des cytotoxiques ou délai du protocole (FLOT [17]). Neuropathie à documenter avant toute anesthésie locorégionale."},
+topo:{f:'chi',n:"Inhibiteurs de topoisomérase",r:"4–6 semaines avant hépatectomie (TNCD)",d:"L'irinotécan expose à la stéatohépatite (« CASH ») ; le TNCD propose une clairance du vert d'indocyanine avant hépatectomie après une chimiothérapie prolongée à base d'irinotécan, et rappelle que l'IMC > 27 et le diabète majorent le risque [7]."},
+divchi:{f:'chi',n:"Antibiotiques antitumoraux et autres cytotoxiques",r:"Spécifique à chaque molécule",d:"Bléomycine (toxicité pulmonaire potentialisée par l'oxygène [18]), mitomycine C, trabectédine, asparaginase et trioxyde d'arsenic : chacun impose des précautions propres plus qu'un délai."},
+horsein:{f:'hor',n:"Hormonothérapie du cancer du sein",r:"Poursuite en général ; tamoxifène : thromboprophylaxie",d:"Pour le tamoxifène, la recommandation britannique est de ne pas l'arrêter avant une chirurgie, sauf si le risque thromboembolique l'emporte sur le risque de l'interruption, et d'assurer une thromboprophylaxie [23]. La revue de chirurgie mammaire propose des arrêts courts (1 semaine avant, 3 semaines après), surtout en cas de reconstruction, sur un faible niveau de preuve [2]."},
+horpro:{f:'hor',n:"Hormonothérapie du cancer de la prostate",r:"Poursuite ; corticoïdes de stress sous abiratérone",d:"Pas d'interruption nécessaire. Sous abiratérone, la prednisone associée freine l'axe corticotrope : le RCP prévoit d'augmenter les corticoïdes avant, pendant et après une situation de stress inhabituel [20]. Enzalutamide et apalutamide sont des inducteurs enzymatiques puissants."},
+endo:{f:'hor',n:"Autres traitements endocriniens",r:"Ne pas arrêter ; prévention de la crise carcinoïde ou surrénalienne",d:"Analogues de la somatostatine (ENETS [13]) et mitotane (ESE/ENSAT [14]) : l'enjeu est la continuité du traitement et la prévention d'une crise hormonale, pas le délai d'arrêt."},
+cell:{f:'aut',n:"Thérapies cellulaires et radiopharmaceutiques",r:"Produits sanguins irradiés (CAR-T) ; coordination avec le centre",d:"Cellules CAR-T : l'EBMT recommande des produits sanguins irradiés de 7 jours avant la leucaphérèse jusqu'à au moins 90 jours après la perfusion [12]. Radiothérapie interne vectorisée : contraintes de radioprotection et myélotoxicité retardée."},
+supp:{f:'aut',n:"Traitements associés : corticoïdes et anti-résorptifs osseux",r:"Ne pas arrêter ; supplémentation en hydrocortisone selon le geste",d:"Corticothérapie au long cours : supplémentation périopératoire selon les recommandations britanniques AAGBI/SfE [15]. Bisphosphonates IV et dénosumab : risque d'ostéonécrose des mâchoires lors des gestes bucco-dentaires, selon les recommandations françaises de chirurgie orale [16]."}
+});
+
+const D_NEW=[
+// ANTHRACYCLINES
+{c:"anthra",n:"Doxorubicine, épirubicine",b:"Adriamycine®, Caelyx® (liposomale), Farmorubicine®",ind:"Sein (AC, EC), sarcomes, lymphomes (R-CHOP, ABVD), myélome et Kaposi (forme liposomale), vessie (MVAC).",t:"Anthracycline : intercalation dans l'ADN, inhibition de la topo-isomérase II, radicaux libres",a:"IV toutes les 2 ou 3 sem",pk:"t½ terminale 20–48 h ; hépatique ; cardiotoxicité liée à la dose cumulée",ae:"Cardiomyopathie (aiguë, précoce ou tardive), arythmies, myélosuppression (nadir J10–14), mucite, extravasation nécrosante",stop:"Fin d'intervalle, ≥ 3–4 sem après la cure et neutropénie corrigée",res:"Dès cicatrisation (≈ J+21 à J+42)",s:21,sp:28,r:21,rp:42,k:"cycle",src:"rev",bs:"reu",risk:2,note:"Une FEVG normale n'exclut pas une réserve diminuée : prudence avec les hypnotiques dépresseurs myocardiques, monitorage adapté si dose cumulée élevée.",bil:"ETT avec FEVG (± strain GLS), troponine et NT-proBNP : recommandés par l'ESC avant, pendant et après le traitement ; à obtenir s'ils ne sont pas récents ou en cas de symptômes. Noter la dose cumulée reçue. NFS (nadir J10–14). ECG.",lit:[["11","ETT et biomarqueurs (troponine, peptides natriurétiques) avant, pendant et après les traitements à haut risque cardiotoxique comme les anthracyclines."],["18","L'effet dépresseur myocardique des anesthésiques peut aggraver la cardiotoxicité post-chimiothérapie ; évaluation préopératoire soigneuse."],["2","Chirurgie au moins 4 semaines après la dernière chimiothérapie, après résolution de la neutropénie."]]},
+{c:"anthra",n:"Daunorubicine, idarubicine, mitoxantrone",b:"Cérubidine®, Zavedos®, Vyxeos® (liposomal), mitoxantrone",ind:"Leucémies aiguës myéloïdes (induction « 3 + 7 ») et lymphoblastiques ; mitoxantrone : LAM, prostate, SEP (hors onco).",t:"Anthracyclines et apparentés",a:"IV en cures d'induction ou de consolidation",pk:"t½ longues (idarubicine et son métabolite > 40 h)",ae:"Cardiotoxicité cumulative, aplasie profonde, mucite, infections",stop:"Avec l'hématologue : chirurgie le plus souvent urgente, en aplasie",res:"Avec l'hématologue",s:21,sp:28,r:14,k:"cycle",src:"p",bs:"reu",risk:2,note:"Patients souvent porteurs d'un cathéter central, sous prophylaxies anti-infectieuses et azolés (interactions).",bil:"ETT (FEVG) et troponine, NT-proBNP ; NFS avec plaquettes ; hémostase (CIVD en phase initiale de leucémie) ; groupe, RAI et besoins transfusionnels.",lit:[["11","Mêmes recommandations de surveillance cardiaque que pour les autres anthracyclines."]]},
+// ALKYLANTS
+{c:"alky",n:"Cyclophosphamide",b:"Endoxan®",ind:"Sein (AC, EC), lymphomes (R-CHOP), leucémies, conditionnement de greffe ; hors oncologie : vascularites, lupus.",t:"Alkylant (moutarde azotée), prodrogue",a:"IV par cures ou PO",pk:"Activation hépatique (CYP2B6) ; t½ 3–12 h ; métabolite urotoxique (acroléine)",ae:"Myélosuppression, cystite hémorragique (mesna à forte dose), SIADH et hyponatrémie, myocardite hémorragique à très forte dose, pneumopathie",stop:"Fin d'intervalle, hors nadir",res:"Dès cicatrisation",s:21,sp:28,r:21,rp:42,k:"cycle",src:"p",risk:2,note:"Diminue l'activité de la pseudocholinestérase plasmatique : bloc prolongé possible sous succinylcholine ou mivacurium.",bil:"NFS ; natrémie (SIADH) ; créatinine ; BU (hématurie) ; ETT si fortes doses ou anthracyclines associées.",lit:[]},
+{c:"alky",n:"Ifosfamide",b:"Holoxan®",ind:"Sarcomes, lymphomes en rattrapage, tumeurs germinales.",t:"Alkylant (oxazaphosphorine)",a:"IV sur plusieurs jours, avec mesna",pk:"Activation hépatique ; métabolites neurotoxique (chloracétaldéhyde) et urotoxique (acroléine)",ae:"Encéphalopathie (traitée par bleu de méthylène), tubulopathie proximale (syndrome de Fanconi : hypokaliémie, hypophosphatémie, acidose), cystite hémorragique, myélosuppression",stop:"Fin d'intervalle, hors nadir",res:"Dès cicatrisation",s:21,sp:28,r:21,rp:42,k:"cycle",src:"p",risk:2,note:"Une confusion postopératoire récente doit faire évoquer une encéphalopathie à l'ifosfamide si la cure est proche.",bil:"Ionogramme complet avec K⁺, phosphore, bicarbonates ; créatinine ; BU ; NFS ; état neurologique de référence.",lit:[]},
+{c:"alky",n:"Melphalan, busulfan",b:"Alkéran®, Busilvex®",ind:"Myélome (melphalan haute dose avant autogreffe), conditionnements d'allogreffe (busulfan).",t:"Alkylants",a:"IV (conditionnement) ou PO",pk:"t½ courtes ; busulfan : surveillance pharmacocinétique",ae:"Aplasie profonde, mucite ; busulfan : convulsions (prophylaxie antiépileptique), syndrome d'obstruction sinusoïdale",stop:"Avec l'hématologue (période de greffe)",res:"Avec l'hématologue",s:28,r:14,k:"cycle",src:"rfr",risk:2,note:"Produits sanguins irradiés : autogreffe dès le conditionnement et ≥ 3 mois (1 an si irradiation corporelle totale) ; allogreffe ≥ 1 an, indéfiniment si GVH chronique ou immunosuppression [9].",bil:"NFS ; bilan hépatique ; statut transfusionnel (produits irradiés) noté sur la prescription.",lit:[["9","Produits irradiés en autogreffe (≥ 3 mois, 1 an si ICT) et en allogreffe (≥ 1 an, indéfiniment si GVH chronique ou immunosuppression)."]]},
+{c:"alky",n:"Bendamustine",b:"Levact®",ind:"Leucémie lymphoïde chronique, lymphomes indolents (± rituximab).",t:"Alkylant à noyau purine-like",a:"IV J1–J2 toutes les 3–4 sem",pk:"t½ ≈ 40 min ; métabolisme par hydrolyse",ae:"Lymphopénie T profonde et prolongée, infections (CMV, pneumocystose, zona), cytopénies, rash",stop:"Fin d'intervalle, hors nadir",res:"Dès cicatrisation",s:21,sp:28,r:14,rp:28,k:"cycle",src:"p",risk:2,note:"Produits sanguins irradiés souvent exigés par analogie avec les analogues des purines ; la HAS 2014 ne cite pas nommément la bendamustine [9] : se conformer au protocole de l'EFS et du service.",bil:"NFS, lymphocytes ; IgG ; prophylaxies anti-infectieuses en cours ; statut transfusionnel (irradiation) à vérifier.",lit:[["9","La HAS liste les analogues des purines et des pyrimidines, les anti-CD52 et le sérum antilymphocytaire, sans mentionner explicitement la bendamustine."]]},
+{c:"alky",n:"Dacarbazine",b:"Déticène®",ind:"Lymphome de Hodgkin (ABVD), mélanome, sarcomes.",t:"Alkylant (triazène)",a:"IV par cures",pk:"Activation hépatique ; t½ ≈ 5 h",ae:"Nausées et vomissements intenses, myélosuppression, maladie veino-occlusive hépatique rare, photosensibilité",stop:"Fin d'intervalle, hors nadir",res:"Dès cicatrisation",s:14,sp:28,r:14,rp:28,k:"cycle",src:"p",risk:1,note:"Dans l'ABVD, la bléomycine associée impose une limitation de la FiO₂.",bil:"NFS ; bilan hépatique.",lit:[]},
+// NEURO-ONCO
+{c:"neuro",n:"Témozolomide",b:"Témodal® et génériques",ind:"Glioblastome (protocole de Stupp : radiothérapie + témozolomide quotidien puis 6 cycles adjuvants), gliomes de grade 3, astrocytomes IDH-mutés.",t:"Alkylant oral, prodrogue (MTIC), passe la barrière hémato-encéphalique",a:"PO : 75 mg/m²/j pendant la radiothérapie, puis 150–200 mg/m² J1–J5 tous les 28 j",pk:"t½ ≈ 1,8 h ; conversion spontanée en MTIC",ae:"Thrombopénie parfois sévère et prolongée (surtout en phase concomitante), lymphopénie CD4 (pneumocystose), nausées, hépatotoxicité",stop:"Fin de cycle, hors nadir (J21–28) ; en phase concomitante, interruption courte avec le neuro-oncologue",res:"Dès cicatrisation (≈ J+14 à J+28)",s:7,sp:21,r:14,rp:28,k:"cycle",src:"rev",bs:"rfr",risk:2,note:"Souvent associé à la dexaméthasone : supplémentation et glycémie. Prophylaxie anti-pneumocystose habituelle pendant la phase concomitante.",bil:"NFS avec plaquettes : seuil de 100 G/L recommandé en neurochirurgie (HAS) ; bilan hépatique ; prophylaxie par cotrimoxazole en cours ; corticothérapie associée (plan de supplémentation, glycémie).",lit:[["22","Série de cas : la poursuite du témozolomide et de la lomustine autour d'une reprise chirurgicale pour gliome de haut grade pourrait être acceptable."],["10","Seuil plaquettaire de 100 G/L pour la neurochirurgie (avis d'experts)."]]},
+{c:"neuro",n:"Lomustine (CCNU)",b:"Bélustine®",ind:"Glioblastome en récidive, protocole PCV (oligodendrogliomes), association au témozolomide (glioblastome MGMT méthylé), lymphome de Hodgkin.",t:"Nitrosourée liposoluble",a:"PO, une prise toutes les 6 semaines",pk:"Métabolites actifs, passage cérébral ; toxicité médullaire retardée",ae:"Myélosuppression retardée et cumulative (thrombopénie vers la 4ᵉ semaine, leucopénie vers la 5ᵉ–6ᵉ), fibrose pulmonaire dose-dépendante, hépatotoxicité",stop:"Fin d'intervalle de 6 sem, après récupération du nadir tardif",res:"Dès cicatrisation",s:35,sp:42,r:14,rp:28,k:"cycle",src:"rev",bs:"rfr",risk:2,note:"Le nadir tardif piège : une NFS normale à J14 ne garantit rien pour J28–J42.",bil:"NFS avec plaquettes au plus près du geste (≥ 100 G/L en neurochirurgie) ; bilan hépatique ; imagerie thoracique et EFR avec DLCO si dose cumulée élevée ou dyspnée.",lit:[["22","Poursuite périopératoire possiblement acceptable dans une série de cas de reprise chirurgicale."],["10","Seuil plaquettaire de 100 G/L en neurochirurgie."]]},
+{c:"neuro",n:"Carmustine (BCNU IV, implants)",b:"Bicnu®, Gliadel® (implants intracavitaires)",ind:"Implants : glioblastome, en fin de résection ; IV : conditionnement BEAM avant autogreffe de lymphome, gliomes.",t:"Nitrosourée",a:"IV ou implants déposés dans la cavité opératoire",pk:"Implants : libération locale sur 2–3 semaines",ae:"IV : fibrose pulmonaire dose-dépendante, parfois très tardive, myélosuppression retardée. Implants : œdème cérébral, convulsions, défaut de cicatrisation, fuite de LCR, infection, kyste",stop:"Reprise chirurgicale : anticiper les complications des implants",res:"Avec le neuro-oncologue",s:0,r:0,k:"none",src:"p",risk:2,note:"Après implants, toute fuite de LCR ou désunion de cicatrice doit faire évoquer une complication liée au BCNU local.",bil:"Si BCNU IV antérieur : imagerie thoracique et EFR avec DLCO. NFS. Après implants : imagerie récente (œdème, kyste) et traitement antiépileptique.",lit:[]},
+{c:"neuro",n:"Procarbazine",b:"Natulan®",ind:"Protocole PCV (oligodendrogliomes, gliomes de bas grade), lymphome de Hodgkin (BEACOPP).",t:"Méthylhydrazine, effet inhibiteur de la monoamine oxydase",a:"PO sur 14 jours par cycle",pk:"Prodrogue ; métabolites actifs ; inhibition de la MAO",ae:"Myélosuppression, nausées, effet antabuse avec l'alcool, réactions de type IMAO (tyramine), neurotoxicité",stop:"Hors période de prise ; idéalement ≥ 7–14 j après la dernière prise",res:"Avec le neuro-oncologue",s:7,sp:14,r:7,k:"hold",src:"p",bs:"rcp",risk:1,note:"Interaction avec les sympathomimétiques (adrénaline, noradrénaline) listée par les fiches INCa et le thésaurus ANSM. Par extrapolation aux IMAO : éviter les vasopresseurs indirects (éphédrine), la péthidine et les associations sérotoninergiques (tramadol) ; titrer prudemment les agents directs.",bil:"NFS ; liste des médicaments sérotoninergiques et sympathomimétiques à éviter, transmise à l'équipe d'anesthésie.",lit:[["20","Fiches INCa et RCP : interaction avec les sympathomimétiques alpha et bêta et les IMAO non sélectifs."]]},
+// PLATINES
+{c:"plat",n:"Cisplatine",b:"Cisplatine",ind:"Poumon, ORL, vessie, col utérin, testicule (BEP), œsophage et estomac, ostéosarcome ; souvent radiosensibilisant.",t:"Sel de platine",a:"IV toutes les 3 sem, avec hyperhydratation",pk:"Forte liaison protéique ; t½ terminale de plusieurs jours ; élimination rénale",ae:"Néphrotoxicité, hypomagnésémie, hypokaliémie, ototoxicité, neuropathie, vomissements sévères, myélosuppression modérée",stop:"4–6 sem avant chirurgie majeure (logique TNCD) ; fin d'intervalle sinon",res:"≈ J+28 à J+42",s:28,sp:42,r:28,rp:42,k:"cycle",src:"rfr",risk:1,note:"Éviter les néphrotoxiques rapprochés (aminosides, AINS, produits de contraste).",bil:"Créatinine et DFG ; Mg²⁺, K⁺, calcémie ; volémie ; audition si déficit connu ; NFS.",lit:[["7","Délai de 4 à 6 semaines entre la fin de la chimiothérapie et l'hépatectomie ; chimiothérapie postopératoire au plus tard 4 à 6 semaines après (cancer colorectal)."]]},
+{c:"plat",n:"Carboplatine",b:"Paraplatine® et génériques",ind:"Ovaire, poumon, séminome, ORL, sein triple négatif (néoadjuvant).",t:"Sel de platine",a:"IV toutes les 3 sem (dose selon le DFG, formule de Calvert)",pk:"Élimination rénale",ae:"Thrombopénie (nadir J14–21), anémie, hypersensibilité après cures répétées",stop:"Fin d'intervalle, hors nadir",res:"≈ J+21 à J+42",s:21,sp:28,r:21,rp:42,k:"cycle",src:"p",risk:2,note:"",bil:"NFS avec plaquettes ; créatinine.",lit:[]},
+{c:"plat",n:"Oxaliplatine",b:"Eloxatine® et génériques",ind:"Cancer colorectal (FOLFOX, CAPOX ; adjuvant et métastatique), estomac et jonction (FLOT), pancréas (FOLFIRINOX).",t:"Sel de platine",a:"IV toutes les 2 ou 3 sem",pk:"Élimination rénale",ae:"Neuropathie aiguë déclenchée par le froid (dysesthésies pharyngolaryngées) et neuropathie cumulative ; syndrome d'obstruction sinusoïdale hépatique (« foie bleu ») ; thrombopénie par hypersplénisme ; hypersensibilité",stop:"4–6 sem avant hépatectomie (TNCD) ou gastrectomie (FLOT)",res:"Chimiothérapie postopératoire ≤ 4–6 sem (TNCD) ; FLOT : 6–8 sem, ≤ 12 sem",s:28,sp:42,r:28,rp:42,k:"cycle",src:"rfr",risk:2,note:"Réchauffer les solutés et éviter le froid si la cure est récente (dysesthésies pharyngolaryngées pouvant mimer un spasme laryngé).",bil:"NFS avec plaquettes (hypersplénisme) ; bilan hépatique ; avant hépatectomie majeure après chimiothérapie prolongée : volumétrie et clairance du vert d'indocyanine selon le TNCD ; neuropathie documentée avant ALR.",lit:[["7","4 à 6 semaines entre la fin de la chimiothérapie et l'hépatectomie ; opérer dès que les métastases sont résécables, sans dépasser 4 mois de chimiothérapie ; morbidité de l'hépatectomie majorée après 6 cycles."],["17","FLOT périopératoire recommandé par l'ESMO ; protocoles : chirurgie 4 à 6 semaines après la dernière cure, reprise 6 à 8 semaines après, au plus tard 12."]]},
+// ANTIMETABOLITES
+{c:"antim",n:"5-FU, capécitabine",b:"Fluorouracile, Xeloda® et génériques",ind:"Colorectal, estomac et œsophage, pancréas, sein, ORL, canal anal et rectum (radiochimiothérapie).",t:"Fluoropyrimidines",a:"5-FU IV (bolus + perfusion continue de 46 h sur PAC) ; capécitabine PO 2×/j, 14 j sur 21",pk:"5-FU : t½ 10–20 min, éliminé à ≈ 80 % par la DPD ; capécitabine : prodrogue orale",ae:"Mucite, diarrhée, syndrome main-pied, vasospasme coronaire (douleur thoracique, troponine), myélosuppression ; toxicité sévère, voire létale, en cas de déficit en DPD",stop:"En association : délai du protocole (4–6 sem avant hépatectomie) ; capécitabine seule : arrêt ≥ 7 j",res:"Dès reprise alimentaire et cicatrisation",s:7,sp:42,r:21,rp:42,k:"hold",src:"rfr",bs:"rfr",risk:1,note:"Capécitabine : augmentation de l'INR sous AVK. Pompe de 5-FU en cours : la débrancher avant le bloc.",bil:"Uracilémie : dépistage obligatoire du déficit en DPD avant toute fluoropyrimidine (INCa/HAS) ; vérifier qu'il a été fait. NFS ; créatinine (adaptation de la capécitabine) ; ECG et troponine si douleur thoracique ; INR si AVK.",lit:[["8","Recherche systématique du déficit en DPD par uracilémie avant fluoropyrimidines ; ≥ 150 ng/mL évoque un déficit complet, 16–150 ng/mL un déficit partiel."],["7","En association (FOLFOX, FOLFIRI) avant hépatectomie : 4 à 6 semaines après la fin de la chimiothérapie."]]},
+{c:"antim",n:"Méthotrexate",b:"Méthotrexate, Ledertrexate®, Imeth®",ind:"Haute dose : lymphomes cérébraux primitifs (MATRix), LAL, ostéosarcome ; intrathécal ; faible dose hebdomadaire : polyarthrite rhumatoïde, psoriasis (hors oncologie).",t:"Antifolique",a:"Haute dose IV avec sauvetage par acide folinique ; faible dose PO ou SC hebdomadaire",pk:"Élimination rénale ; séquestration dans les épanchements (élimination retardée) ; t½ 3–10 h",ae:"Néphrotoxicité (haute dose), mucite, myélosuppression, hépatotoxicité, pneumopathie, leucoencéphalopathie",stop:"Haute dose : hors cure, méthotrexatémie indétectable ; faible dose : poursuite habituelle",res:"Haute dose : avec l'hématologue",s:14,r:14,k:"cycle",src:"p",risk:1,note:"Interactions qui diminuent sa clairance : AINS, IPP, cotrimoxazole, pénicillines. Le protoxyde d'azote inhibe la méthionine synthase et peut majorer la toxicité : à éviter si cure récente.",bil:"Créatinine et DFG ; bilan hépatique ; NFS ; recherche d'épanchements (troisième secteur) ; méthotrexatémie si haute dose récente.",lit:[]},
+{c:"antim",n:"Pémétrexed",b:"Alimta® et génériques",ind:"Cancer bronchique non épidermoïde (souvent avec platine et pembrolizumab), mésothéliome.",t:"Antifolique multicible",a:"IV toutes les 3 sem, avec acide folique et vitamine B12",pk:"Élimination rénale inchangée",ae:"Myélosuppression, mucite, rash, néphrotoxicité",stop:"Fin d'intervalle",res:"Dès cicatrisation",s:21,r:14,rp:21,k:"cycle",src:"rcp",bs:"rcp",risk:1,note:"Si ClCr 45–79 mL/min : AINS à demi-vie courte à éviter 2 j avant, le jour et 2 j après la cure ; AINS à demi-vie longue : arrêt ≥ 5 j avant. À intégrer à l'analgésie multimodale.",bil:"Créatinine et ClCr ; NFS ; supplémentation en folates et B12 en cours.",lit:[["20","RCP : AINS à éviter autour des cures en cas d'insuffisance rénale légère à modérée ; néphrotoxiques concomitants susceptibles de retarder l'élimination."]]},
+{c:"antim",n:"Gemcitabine",b:"Gemzar® et génériques",ind:"Pancréas, vessie, poumon, voies biliaires, ovaire, sein.",t:"Analogue de la cytidine",a:"IV hebdomadaire (J1, J8 ± J15)",pk:"t½ courte ; métabolites intracellulaires actifs",ae:"Thrombopénie, microangiopathie thrombotique (SHU), pneumopathie, syndrome de fuite capillaire, hépatotoxicité ; radiosensibilisant",stop:"Fin d'intervalle, hors nadir",res:"Dès cicatrisation",s:14,sp:21,r:21,rp:42,k:"cycle",src:"p",risk:2,note:"",bil:"NFS avec plaquettes ; créatinine ; LDH et schizocytes si anémie ou thrombopénie inexpliquées ; imagerie thoracique si dyspnée.",lit:[]},
+{c:"antim",n:"Cytarabine, azacitidine, décitabine",b:"Aracytine®, Vidaza®, Dacogen®",ind:"Leucémies aiguës myéloïdes (induction, consolidation haute dose), syndromes myélodysplasiques, LAM du sujet âgé (azacitidine + vénétoclax).",t:"Analogues des pyrimidines et hypométhylants",a:"IV ou SC par cures",pk:"t½ courtes",ae:"Cytopénies profondes ; cytarabine haute dose : syndrome cérébelleux, conjonctivite",stop:"Avec l'hématologue",res:"Avec l'hématologue",s:14,sp:28,r:7,k:"cycle",src:"p",risk:2,note:"",bil:"NFS avec plaquettes ; hémostase ; examen neurologique (cytarabine haute dose).",lit:[]},
+{c:"antim",n:"Fludarabine, cladribine, clofarabine",b:"Fludara®, Litak®, Evoltra®",ind:"Leucémie lymphoïde chronique (FCR, historique), leucémie à tricholeucocytes (cladribine), conditionnements de greffe et lymphodéplétion avant CAR-T (fludarabine), LAL en rechute (clofarabine).",t:"Analogues des purines",a:"IV ou SC par cures",pk:"Élimination rénale",ae:"Lymphopénie T CD4 profonde et prolongée, infections opportunistes, anémie hémolytique auto-immune, cytopénies",stop:"Fin d'intervalle, hors nadir",res:"Dès cicatrisation",s:21,sp:28,r:14,k:"cycle",src:"p",bs:"rfr",risk:2,note:"Produits sanguins irradiés jusqu'à 1 an après l'arrêt du traitement, à préciser sur chaque prescription [9].",bil:"NFS, lymphocytes ; créatinine ; statut transfusionnel (irradiation) inscrit sur la prescription et connu de l'EFS ; prophylaxies anti-infectieuses.",lit:[["9","Irradiation des produits sanguins chez les patients traités par analogues des purines et des pyrimidines jusqu'à 1 an après l'arrêt (grade C) ; le prescripteur le précise sur chaque prescription (accord d'experts)."]]},
+{c:"antim",n:"Hydroxyurée",b:"Hydréa®, Siklos®",ind:"Syndromes myéloprolifératifs (polyglobulie, thrombocytémie essentielle), cytoréduction des LMC et LAM ; drépanocytose (hors oncologie).",t:"Inhibiteur de la ribonucléotide réductase",a:"PO quotidien",pk:"t½ 2–4 h ; élimination rénale",ae:"Cytopénies, macrocytose, ulcères de jambe",stop:"Poursuite en général",res:"Poursuite",s:0,r:0,k:"none",src:"p",risk:1,note:"Dans les syndromes myéloprolifératifs, le risque thrombotique (polyglobulie, thrombocytose) prime : ne pas interrompre la cytoréduction sans avis.",bil:"NFS (hématocrite et plaquettes contrôlés) ; créatinine.",lit:[]},
+// FUSEAU
+{c:"fuseau",n:"Paclitaxel, docétaxel, nab-paclitaxel",b:"Taxol®, Taxotère®, Abraxane® et génériques",ind:"Sein, ovaire, poumon, prostate (docétaxel), estomac (FLOT), ORL, pancréas (nab-paclitaxel).",t:"Taxanes : stabilisation des microtubules",a:"IV hebdomadaire ou toutes les 2–3 sem, avec prémédication",pk:"Métabolisme hépatique (CYP2C8, CYP3A4)",ae:"Neutropénie, neuropathie périphérique, hypersensibilité (Crémophor, polysorbate), rétention hydrique et épanchements (docétaxel), mucite",stop:"Fin d'intervalle, hors nadir ; FLOT : 4–6 sem",res:"Dès cicatrisation",s:21,sp:42,r:21,rp:42,k:"cycle",src:"rev",risk:1,note:"Documenter la neuropathie préexistante avant une anesthésie locorégionale.",bil:"NFS ; examen neurologique ; recherche d'épanchements et d'œdèmes (docétaxel) ; bilan hépatique.",lit:[["17","Dans le FLOT : chirurgie 4 à 6 semaines après la dernière cure."],["2","Règle générale : ≥ 4 semaines et neutropénie corrigée."]]},
+{c:"fuseau",n:"Vincristine, vinblastine, vinorelbine",b:"Oncovin®, Velbé®, Navelbine®",ind:"Lymphomes (R-CHOP, ABVD), LAL, PCV (vincristine) ; cancer bronchique et sein (vinorelbine).",t:"Vinca-alcaloïdes",a:"IV (vinorelbine aussi PO) ; JAMAIS par voie intrathécale",pk:"Métabolisme hépatique (CYP3A4) : interactions avec les azolés",ae:"Neuropathie périphérique et autonome (iléus, rétention urinaire, hypotension orthostatique), SIADH, constipation ; vinorelbine : neutropénie",stop:"Fin d'intervalle",res:"Dès reprise du transit",s:14,sp:21,r:14,rp:21,k:"cycle",src:"p",risk:1,note:"Iléus postopératoire majoré. Les azolés majorent la neurotoxicité (CYP3A4).",bil:"Natrémie (SIADH) ; transit ; examen neurologique ; NFS (vinorelbine).",lit:[]},
+{c:"fuseau",n:"Éribuline",b:"Halaven®",ind:"Cancer du sein métastatique, liposarcome.",t:"Inhibiteur de la dynamique des microtubules",a:"IV J1 et J8 toutes les 3 sem",pk:"t½ ≈ 40 h",ae:"Neutropénie, neuropathie, allongement du QT",stop:"Fin d'intervalle",res:"Dès cicatrisation",s:13,sp:21,r:14,k:"cycle",src:"p",risk:1,note:"",bil:"ECG (QTc), K⁺, Mg²⁺ ; NFS.",lit:[]},
+// TOPO
+{c:"topo",n:"Irinotécan",b:"Campto® et génériques, Onivyde® (liposomal)",ind:"Cancer colorectal (FOLFIRI, FOLFOXIRI), pancréas (FOLFIRINOX, forme liposomale), estomac.",t:"Inhibiteur de la topo-isomérase I (métabolite SN-38)",a:"IV toutes les 2 ou 3 sem",pk:"Prodrogue ; SN-38 glucuronoconjugué par l'UGT1A1 (syndrome de Gilbert : toxicité majorée)",ae:"Diarrhée précoce (syndrome cholinergique, atropine) et retardée sévère, neutropénie, stéatohépatite (« CASH »)",stop:"4–6 sem avant hépatectomie (TNCD)",res:"Chimiothérapie postopératoire ≤ 4–6 sem (TNCD)",s:28,sp:42,r:28,rp:42,k:"cycle",src:"rfr",bs:"rfr",risk:2,note:"",bil:"Bilan hépatique ; avant hépatectomie après chimiothérapie prolongée à base d'irinotécan : clairance du vert d'indocyanine (TNCD) ; IMC et diabète (risque de stéatohépatite) ; ionogramme et volémie (diarrhée) ; NFS.",lit:[["7","Clairance du vert d'indocyanine en cas de chimiothérapie prolongée, notamment à base d'irinotécan ; IMC > 27 et diabète augmentent le risque de stéatohépatite ; délai de 4 à 6 semaines."]]},
+{c:"topo",n:"Étoposide, topotécan",b:"Vépéside®, Celltop® (PO), Hycamtin®",ind:"Cancer bronchique à petites cellules, tumeurs germinales (BEP, EP), lymphomes en rattrapage ; ovaire (topotécan).",t:"Inhibiteurs de topo-isomérase II (étoposide) et I (topotécan)",a:"IV par cures de 3–5 j, ou PO",pk:"Élimination rénale partielle",ae:"Myélosuppression, mucite, hypotension si perfusion rapide (étoposide)",stop:"Fin d'intervalle, hors nadir",res:"Dès cicatrisation",s:21,sp:28,r:21,rp:42,k:"cycle",src:"p",risk:2,note:"",bil:"NFS avec plaquettes ; créatinine.",lit:[]},
+// DIVERS
+{c:"divchi",n:"Bléomycine",b:"Bléomycine",ind:"Tumeurs germinales (BEP), lymphome de Hodgkin (ABVD).",t:"Antibiotique antitumoral (cassures de l'ADN par radicaux libres)",a:"IV ou IM, hebdomadaire dans le BEP",pk:"Élimination rénale ; dose cumulée",ae:"Pneumopathie et fibrose pulmonaire, potentialisées par une FiO₂ élevée (risque persistant à vie selon plusieurs revues) ; fièvre, toxicité cutanée",stop:"Fin d'intervalle (le délai importe moins que la FiO₂)",res:"Dès cicatrisation",s:21,sp:28,r:21,k:"cycle",src:"rev",risk:1,note:"FiO₂ la plus basse permettant une oxygénation correcte, y compris au réveil ; remplissage prudent. Signaler l'antécédent de bléomycine sur le dossier d'anesthésie, même ancien.",bil:"EFR avec DLCO et imagerie thoracique si exposition récente, dose cumulée élevée ou dyspnée ; SpO₂ de référence ; créatinine.",lit:[["18","La bléomycine peut causer une fibrose pulmonaire sévère, potentiellement aggravée par l'administration d'oxygène à forte concentration."],["24","Série rétrospective : 20 interventions avec FiO₂ de 0,3 à 1, une seule complication pulmonaire non fatale ; le risque reste discuté mais la prudence est de mise."]]},
+{c:"divchi",n:"Mitomycine C",b:"Amétycine®, Mitomycine",ind:"Canal anal (radiochimiothérapie), vessie (instillations), chimiothérapie hyperthermique intrapéritonéale (CHIP), estomac et pancréas.",t:"Antibiotique alkylant",a:"IV, intravésicale ou intrapéritonéale",pk:"Métabolisme hépatique",ae:"Microangiopathie thrombotique (SHU, dose cumulée), pneumopathie, myélosuppression retardée (nadir 4–6 sem)",stop:"Fin d'intervalle, après le nadir tardif",res:"Dès cicatrisation",s:28,sp:42,r:21,k:"cycle",src:"p",risk:2,note:"",bil:"NFS (nadir tardif) ; créatinine ; LDH et schizocytes.",lit:[]},
+{c:"divchi",n:"Trabectédine",b:"Yondelis®",ind:"Sarcomes des tissus mous, cancer de l'ovaire en rechute.",t:"Alkylant du petit sillon de l'ADN",a:"IV sur 24 h toutes les 3 sem, sur voie veineuse centrale, avec dexaméthasone",pk:"Métabolisme hépatique (CYP3A4)",ae:"Hépatotoxicité, rhabdomyolyse, neutropénie, syndrome de fuite capillaire, dysfonction cardiaque",stop:"Fin d'intervalle",res:"Dès cicatrisation",s:21,r:14,k:"cycle",src:"p",risk:1,note:"Interactions CYP3A4.",bil:"Bilan hépatique ; CPK ; NFS ; ETT si anthracyclines antérieures.",lit:[]},
+{c:"divchi",n:"Asparaginase (pégaspargase, crisantaspase)",b:"Oncaspar®, Erwinase®, Spectrila®",ind:"Leucémie aiguë lymphoblastique (enfant et adulte jeune).",t:"Enzyme : déplétion en asparagine",a:"IV ou IM",pk:"Pégaspargase : activité de 2 à 3 semaines",ae:"Thromboses, dont thrombophlébites cérébrales, et hémorragies (↓ fibrinogène, ↓ antithrombine) ; pancréatite ; hépatotoxicité ; hyperglycémie ; hypersensibilité",stop:"Avec l'hématologue",res:"Avec l'hématologue",s:21,r:7,k:"cycle",src:"p",risk:3,note:"Céphalée ou déficit neurologique : thrombose veineuse cérébrale jusqu'à preuve du contraire.",bil:"Fibrinogène, antithrombine, TP, TCA ; lipase ; glycémie ; bilan hépatique.",lit:[]},
+{c:"divchi",n:"Trioxyde d'arsenic + ATRA",b:"Trisenox®, Vésanoïd®",ind:"Leucémie aiguë promyélocytaire.",t:"Agents de différenciation",a:"IV (arsenic) et PO (ATRA)",pk:"Arsenic : élimination rénale",ae:"Allongement du QT et torsades (arsenic), syndrome de différenciation, coagulopathie fibrinolytique à la phase initiale, hypertension intracrânienne (ATRA)",stop:"Avec l'hématologue",res:"Avec l'hématologue",s:7,r:7,k:"hold",src:"p",risk:3,note:"Hémorragie cérébrale : première cause de décès précoce dans la LAP.",bil:"ECG (QTc), K⁺, Mg²⁺ ; fibrinogène, plaquettes, TP ; poids et signes de syndrome de différenciation.",lit:[]},
+// HORMONO SEIN
+{c:"horsein",n:"Tamoxifène",b:"Nolvadex® et génériques",ind:"Cancer du sein RH+ : adjuvant (5 à 10 ans), surtout chez la femme non ménopausée ; formes métastatiques.",t:"Modulateur sélectif du récepteur des œstrogènes",a:"PO 20 mg/j",pk:"t½ 5–7 j ; métabolite actif (endoxifène, via CYP2D6) ≈ 14 j ; état d'équilibre en ≈ 4 sem",ae:"Thromboses veineuses (risque majoré avec les cytotoxiques), cancer de l'endomètre, bouffées de chaleur",stop:"Poursuite avec thromboprophylaxie (reco britannique) ; arrêt de 1 à 4 sem discuté si risque thromboembolique très élevé ou lambeau microchirurgical",res:"Dès mobilisation (≈ J+21 si interrompu)",s:0,sp:28,r:0,rp:21,k:"hold",src:"reu",bs:"rcp",risk:2,note:"Avec une demi-vie de 5 à 7 jours, un arrêt d'une semaine modifie peu l'exposition.",bil:"Antécédents personnels et familiaux de TEV ; plan de thromboprophylaxie ; inhibiteurs puissants du CYP2D6 à éviter (paroxétine, fluoxétine) car ils réduisent l'efficacité.",lit:[["23","Ne pas arrêter le tamoxifène avant une chirurgie ou une immobilisation prolongée, sauf si le risque de TEV l'emporte clairement sur celui de l'interruption ; thromboprophylaxie appropriée pour toutes les patientes."],["20","RCP : risque thromboembolique majoré avec les cytotoxiques ; risque accru de complications microvasculaires du lambeau en reconstruction mammaire différée."],["2","Proposition d'arrêt 1 semaine avant et reprise 3 semaines après, sur données rétrospectives."]]},
+{c:"horsein",n:"Inhibiteurs de l'aromatase",b:"Létrozole (Fémara®), anastrozole (Arimidex®), exémestane (Aromasine®)",ind:"Cancer du sein RH+ de la femme ménopausée (adjuvant, métastatique, souvent avec un inhibiteur de CDK4/6) ; avec agoniste LH-RH avant la ménopause.",t:"Inhibiteurs de l'aromatase",a:"PO quotidien",pk:"t½ 1–4 j",ae:"Arthralgies, ostéoporose, dyslipidémie",stop:"Poursuite en général ; arrêt court discuté en reconstruction prothétique",res:"Poursuite",s:0,sp:7,r:0,rp:21,k:"hold",src:"rev",risk:1,note:"",bil:"Pas d'examen spécifique.",lit:[["2","Arrêt 1 semaine avant et reprise 3 semaines après proposés, notamment en reconstruction prothétique, sur un faible niveau de preuve."]]},
+{c:"horsein",n:"Fulvestrant, élacestrant",b:"Faslodex® (IM), Orserdu® (PO)",ind:"Cancer du sein RH+ métastatique ; élacestrant : mutation ESR1.",t:"Dégradeurs sélectifs du récepteur des œstrogènes (SERD)",a:"Fulvestrant : 2 injections IM de 250 mg par mois ; élacestrant : PO",pk:"Fulvestrant : t½ ≈ 40 j",ae:"Réactions au point d'injection, nausées, dyslipidémie (élacestrant)",stop:"Poursuite pragmatique",res:"Poursuite",s:0,sp:28,r:0,rp:28,k:"hold",src:"rev",risk:1,note:"Injections IM à éviter si thrombopénie ou anticoagulation curative.",bil:"Plaquettes et anticoagulation en cours si injection IM prévue.",lit:[["2","Arrêt 4 semaines avant et après proposé, par analogie avec les critères d'exclusion des essais (faible niveau de preuve)."]]},
+// HORMONO PROSTATE
+{c:"horpro",n:"Agonistes et antagonistes de la LH-RH",b:"Leuproréline, triptoréline, goséréline, dégarélix, rélugolix (PO)",ind:"Cancer de la prostate (suppression androgénique) ; cancer du sein avant la ménopause (avec tamoxifène ou inhibiteur de l'aromatase).",t:"Suppression gonadique",a:"Injections SC ou IM mensuelles à semestrielles ; rélugolix PO",pk:"Formes retard",ae:"Syndrome métabolique, ostéoporose, allongement du QT, événements cardiovasculaires",stop:"Poursuite",res:"Poursuite",s:0,r:0,k:"none",src:"p",risk:1,note:"",bil:"ECG (QTc) si d'autres médicaments allongeant le QT sont prévus ; glycémie.",lit:[]},
+{c:"horpro",n:"Abiratérone + prednisone",b:"Zytiga® et génériques",ind:"Cancer de la prostate métastatique hormonosensible à haut risque ou résistant à la castration.",t:"Inhibiteur du CYP17",a:"PO 1 g/j à jeun, avec prednisone 5 ou 10 mg/j",pk:"Excès minéralocorticoïde induit ; la prednisone freine l'ACTH",ae:"Hypokaliémie, HTA, rétention hydrique, insuffisance cardiaque, hépatotoxicité, hypoglycémie avec certains antidiabétiques",stop:"Poursuite, avec la prednisone",res:"Poursuite",s:0,r:0,k:"none",src:"rcp",bs:"reu",risk:1,note:"Si la prednisone est interrompue (jeûne), surveiller une insuffisance corticosurrénalienne et un excès minéralocorticoïde.",bil:"K⁺, PA, bilan hépatique, glycémie ; plan de supplémentation en hydrocortisone selon l'importance du geste.",lit:[["20","RCP : en cas de stress inhabituel, augmenter la dose de corticoïde avant, pendant et après ; surveiller l'insuffisance corticosurrénalienne si la prednisone est arrêtée."],["15","Hydrocortisone 100 mg IV à l'induction puis perfusion continue chez les patients à risque d'insuffisance surrénalienne."]]},
+{c:"horpro",n:"Enzalutamide, apalutamide, darolutamide",b:"Xtandi®, Erleada®, Nubeqa®",ind:"Cancer de la prostate hormonosensible métastatique, résistant à la castration (métastatique ou non).",t:"Antiandrogènes de nouvelle génération",a:"PO quotidien",pk:"Enzalutamide et apalutamide : inducteurs puissants du CYP3A4 (t½ ≈ 6 j pour l'enzalutamide) ; darolutamide : peu d'interactions",ae:"Convulsions (seuil abaissé : enzalutamide, apalutamide), chutes, fatigue, HTA ; apalutamide : hypothyroïdie, rash",stop:"Poursuite",res:"Poursuite",s:0,r:0,k:"none",src:"rcp",risk:1,note:"Induction enzymatique : baisse d'efficacité du midazolam, de certains opioïdes et des AOD (rivaroxaban, apixaban). Éviter les médicaments abaissant le seuil épileptogène (tramadol).",bil:"Revue des interactions (AOD, opioïdes, sédatifs) ; PA ; TSH (apalutamide).",lit:[["20","RCP : risque de convulsions et interactions par induction du CYP3A4."]]},
+// ENDO
+{c:"endo",n:"Analogues de la somatostatine",b:"Octréotide (Sandostatine®), lanréotide (Somatuline®)",ind:"Tumeurs neuroendocrines bien différenciées (effet antitumoral), syndrome carcinoïde ; acromégalie.",t:"Agonistes des récepteurs de la somatostatine",a:"Formes retard IM ou SC mensuelles ; octréotide SC ou IV d'action courte",pk:"Formes retard : action d'environ 4 sem",ae:"Lithiase biliaire, dysglycémie, bradycardie, malabsorption",stop:"Ne pas arrêter",res:"Poursuite",s:0,r:0,k:"none",src:"reu",bs:"reu",risk:1,note:"Octréotide IV disponible au bloc ; les vasopresseurs peuvent déclencher une crise carcinoïde (cardiopathie carcinoïde, chirurgie cardiaque).",bil:"Si syndrome carcinoïde : ETT (cardiopathie carcinoïde, valves droites) ; 5-HIAA ; ionogramme et volémie (diarrhée) ; glycémie ; protocole d'octréotide périopératoire écrit.",lit:[["13","Octréotide périopératoire pour prévenir la crise carcinoïde ; schémas non standardisés. L'ENETS 2009 proposait 100 µg × 3/j SC pendant 2 semaines avant la chirurgie."],["21","Méta-analyse : crise peropératoire jusqu'à 20 % des TNE du grêle ou avec métastases hépatiques ; efficacité préventive de l'octréotide peu démontrée."]]},
+{c:"endo",n:"Mitotane",b:"Lysodren®",ind:"Corticosurrénalome (adjuvant après chirurgie à haut risque de récidive, formes avancées).",t:"Adrénolytique",a:"PO quotidien, adapté à la mitotanémie",pk:"t½ 18–159 j (stockage adipeux) ; inducteur puissant du CYP3A4 ; ↑ CBG",ae:"Insuffisance surrénalienne quasi constante, neurotoxicité (ataxie, confusion), hypothyroïdie, dyslipidémie, troubles digestifs",stop:"Ne pas arrêter",res:"Poursuite",s:0,r:0,k:"none",src:"reu",bs:"reu",risk:1,note:"La substitution en hydrocortisone doit être majorée (induction enzymatique, CBG élevée) ; doses de stress indispensables. La dexaméthasone est métabolisée plus vite : préférer l'hydrocortisone.",bil:"Ionogramme (Na⁺, K⁺) ; plan d'hydrocortisone de stress ; mitotanémie ; TSH ; revue des interactions CYP3A4 (midazolam, opioïdes, AOD).",lit:[["14","Recommandations ESE/ENSAT : mitotane adjuvant si risque élevé de récidive ; prise en charge de l'insuffisance surrénalienne induite."],["15","Hydrocortisone de stress à l'induction puis en perfusion continue."]]},
+// CELL / RIV
+{c:"cell",n:"Cellules CAR-T",b:"Tisagenlecleucel, axicabtagène, brexucabtagène, lisocabtagène, idécabtagène, ciltacabtagène",ind:"Lymphome B diffus à grandes cellules en rechute, LAL B du sujet jeune, lymphomes du manteau et folliculaire, myélome.",t:"Lymphocytes T autologues génétiquement modifiés",a:"Perfusion unique après lymphodéplétion (fludarabine + cyclophosphamide)",pk:"Expansion puis persistance de plusieurs mois",ae:"Syndrome de relargage cytokinique, neurotoxicité (ICANS), cytopénies prolongées, aplasie B et hypogammaglobulinémie, infections",stop:"Éviter la chirurgie programmée dans les ≈ 90 j suivant la perfusion",res:"Avec le centre de thérapie cellulaire",s:56,r:0,k:"hold",src:"p",bs:"reu",risk:1,note:"Toute fièvre ou confusion postopératoire dans les premières semaines : penser SRC ou ICANS et contacter le centre (tocilizumab).",bil:"Produits sanguins irradiés de 7 j avant la leucaphérèse jusqu'à ≥ 90 j après la perfusion ; NFS ; IgG ; CRP ; examen neurologique de référence ; prophylaxies anti-infectieuses.",lit:[["12","Irradiation des produits sanguins de 7 jours avant la leucaphérèse jusqu'à au moins 90 jours après les CAR-T ; prophylaxies anti-infectieuses selon la durée de la neutropénie."]]},
+{c:"cell",n:"Radiothérapie interne vectorisée (¹⁷⁷Lu)",b:"Lutathera® (¹⁷⁷Lu-DOTATATE), Pluvicto® (¹⁷⁷Lu-PSMA-617)",ind:"Tumeurs neuroendocrines gastro-entéro-pancréatiques exprimant les récepteurs de la somatostatine ; cancer de la prostate métastatique PSMA+ résistant à la castration.",t:"Radiopharmaceutiques",a:"IV par cures (4 cures espacées de 8 sem pour Lutathera, jusqu'à 6 cures toutes les 6 sem pour Pluvicto)",pk:"Élimination urinaire les premiers jours (radioprotection)",ae:"Myélosuppression retardée et cumulative, néphrotoxicité, xérostomie (PSMA), crise hormonale (TNE), SMD ou LAM tardifs",stop:"Avec la médecine nucléaire : hors période de radioprotection et hors nadir",res:"Avec la médecine nucléaire",s:28,r:14,k:"cycle",src:"p",risk:1,note:"Patient radioactif les jours suivant l'injection : prévenir le bloc et la radioprotection. Les analogues de la somatostatine retard sont suspendus avant chaque cure de Lutathera (RCP).",bil:"NFS ; créatinine ; date de la dernière injection et consignes de radioprotection.",lit:[]},
+// SUPPORT
+{c:"supp",n:"Corticothérapie au long cours",b:"Dexaméthasone (œdème péritumoral), prednisone ou prednisolone",ind:"Œdème cérébral péritumoral, compression médullaire, antiémétique, protocoles d'hémopathies (myélome, lymphomes), traitement des toxicités immunes, associée à l'abiratérone.",t:"Glucocorticoïdes",a:"PO ou IV",pk:"Freinage de l'axe corticotrope au-delà de quelques semaines",ae:"Hyperglycémie, infections, retard de cicatrisation, myopathie, troubles psychiques, ulcère",stop:"Ne pas arrêter",res:"Poursuite",s:0,r:0,k:"none",src:"reu",bs:"reu",risk:2,note:"Dose habituelle maintenue ; supplémentation en hydrocortisone selon l'importance du geste. La dexaméthasone n'a pas d'effet minéralocorticoïde.",bil:"Glycémie et protocole d'insuline ; K⁺ ; prophylaxie anti-pneumocystose si corticothérapie prolongée à forte dose ; plan d'hydrocortisone de stress.",lit:[["15","Hydrocortisone 100 mg IV à l'induction puis perfusion continue chez les patients à risque d'insuffisance surrénalienne, quelle qu'en soit la cause."]]},
+{c:"supp",n:"Anti-résorptifs osseux",b:"Acide zolédronique (Zometa®), dénosumab 120 mg (Xgeva®)",ind:"Métastases osseuses (prévention des événements osseux), myélome, hypercalcémie maligne.",t:"Bisphosphonate ; anticorps anti-RANKL",a:"IV ou SC toutes les 4 sem (ou 12 sem)",pk:"Zolédronate : rémanence osseuse prolongée ; dénosumab : t½ ≈ 4 sem",ae:"Ostéonécrose des mâchoires, hypocalcémie (dénosumab, surtout en cas d'insuffisance rénale), néphrotoxicité et syndrome pseudo-grippal (zolédronate) ; rebond ostéolytique à l'arrêt du dénosumab",stop:"Pas d'arrêt pour une chirurgie non bucco-dentaire ; geste bucco-dentaire invasif : avis spécialisé",res:"Poursuite",s:0,r:0,k:"none",src:"rfr",bs:"rfr",risk:1,note:"Toute avulsion dentaire relève d'une prise en charge spécialisée (chirurgie orale).",bil:"Calcémie corrigée ; 25-OH vitamine D ; créatinine ; examen bucco-dentaire.",lit:[["16","Recommandations françaises (SFSCMFCO) sur les actes chirurgicaux bucco-dentaires chez les patients sous bisphosphonates, dénosumab ou anti-angiogéniques."]]}
+];
+
+const IND={
+"Bévacizumab":"Colorectal métastatique, poumon non épidermoïde, ovaire, col utérin, rein, glioblastome en récidive, CHC (avec atézolizumab).",
+"Aflibercept IV":"Cancer colorectal métastatique en 2ᵉ ligne (avec FOLFIRI).",
+"Ramucirumab":"Estomac et jonction (avec paclitaxel), poumon (avec docétaxel ou erlotinib), CHC (AFP ≥ 400), colorectal.",
+"Sunitinib":"Rein métastatique, GIST après imatinib, tumeurs neuroendocrines du pancréas.",
+"Sorafénib":"Carcinome hépatocellulaire, rein, thyroïde différenciée réfractaire à l'iode.",
+"Pazopanib":"Rein métastatique, sarcomes des tissus mous.",
+"Axitinib":"Rein métastatique (avec pembrolizumab ou avélumab, ou seul en 2ᵉ ligne).",
+"Cabozantinib":"Rein (± nivolumab), CHC, thyroïde (médullaire, différenciée), tumeurs neuroendocrines.",
+"Lenvatinib":"Thyroïde réfractaire, CHC, endomètre et rein (avec pembrolizumab, ou évérolimus).",
+"Régorafénib":"Colorectal métastatique, GIST, CHC.",
+"Tivozanib":"Rein métastatique.",
+"Fruquintinib":"Colorectal métastatique prétraité.",
+"Vandétanib":"Cancer médullaire de la thyroïde.",
+"Nintédanib":"Adénocarcinome bronchique (avec docétaxel) ; fibrose pulmonaire (Ofev®).",
+"Cétuximab":"Colorectal métastatique RAS sauvage, ORL (avec radiothérapie ou chimiothérapie).",
+"Panitumumab":"Colorectal métastatique RAS sauvage.",
+"Amivantamab":"Cancer bronchique avec insertion de l'exon 20 ou mutation commune d'EGFR.",
+"Osimertinib":"Cancer bronchique EGFR muté : adjuvant après résection, 1ʳᵉ ligne, après chimioradiothérapie.",
+"Erlotinib, géfitinib":"Cancer bronchique EGFR muté ; pancréas (erlotinib, historique).",
+"Afatinib, dacomitinib":"Cancer bronchique EGFR muté.",
+"Alectinib":"Cancer bronchique ALK+ (adjuvant et métastatique).",
+"Brigatinib":"Cancer bronchique ALK+.",
+"Lorlatinib":"Cancer bronchique ALK+ (1ʳᵉ ligne ou après échec).",
+"Crizotinib":"Cancer bronchique ALK+ ou ROS1+ ; lymphome anaplasique ALK+.",
+"Entrectinib, larotrectinib":"Tumeurs solides avec fusion NTRK ; cancer bronchique ROS1+ (entrectinib).",
+"Dabrafénib + tramétinib":"Mélanome BRAF V600 (adjuvant, métastatique), poumon, thyroïde anaplasique, gliomes BRAF.",
+"Encorafénib + binimétinib":"Mélanome BRAF V600, poumon ; encorafénib + cétuximab : colorectal BRAF V600E.",
+"Vémurafénib + cobimétinib":"Mélanome BRAF V600 ; histiocytoses (hors AMM).",
+"Trastuzumab":"Sein HER2+ (néoadjuvant, adjuvant 1 an, métastatique), estomac HER2+.",
+"Pertuzumab (± trastuzumab)":"Sein HER2+ (néoadjuvant, adjuvant à haut risque, métastatique).",
+"Trastuzumab emtansine (T-DM1)":"Sein HER2+ avec maladie résiduelle après néoadjuvant (KATHERINE), métastatique.",
+"Trastuzumab déruxtécan (T-DXd)":"Sein HER2+ et HER2-low métastatique, estomac HER2+, poumon HER2 muté.",
+"Lapatinib, nératinib":"Sein HER2+ métastatique (lapatinib), adjuvant prolongé après trastuzumab (nératinib).",
+"Tucatinib":"Sein HER2+ métastatique, y compris métastases cérébrales (avec trastuzumab et capécitabine).",
+"Palbociclib":"Sein RH+/HER2- métastatique (avec hormonothérapie).",
+"Ribociclib":"Sein RH+/HER2- métastatique et adjuvant à haut risque.",
+"Abémaciclib":"Sein RH+/HER2- adjuvant à haut risque et métastatique.",
+"Olaparib":"Ovaire (maintenance, BRCA ou HRD), sein BRCA (adjuvant, métastatique), prostate, pancréas BRCA.",
+"Rucaparib":"Ovaire (maintenance).",
+"Niraparib":"Ovaire (maintenance), prostate (avec abiratérone).",
+"Talazoparib":"Sein BRCA métastatique, prostate (avec enzalutamide).",
+"Évérolimus":"Sein RH+ (avec exémestane), rein, tumeurs neuroendocrines ; sclérose tubéreuse.",
+"Temsirolimus":"Rein de mauvais pronostic, lymphome du manteau.",
+"Alpélisib":"Sein RH+/HER2- PIK3CA muté (avec fulvestrant).",
+"Capivasertib":"Sein RH+/HER2- avec altération PIK3CA, AKT1 ou PTEN (avec fulvestrant).",
+"Sotorasib, adagrasib":"Cancer bronchique KRAS G12C ; colorectal (avec anti-EGFR).",
+"Capmatinib, tépotinib":"Cancer bronchique avec saut de l'exon 14 de MET.",
+"Selpercatinib":"Cancer bronchique et thyroïdien avec altération de RET, tumeurs solides RET.",
+"Pralsétinib":"Cancer bronchique RET+.",
+"Erdafitinib, pémigatinib, futibatinib":"Vessie FGFR3 altéré (erdafitinib), cholangiocarcinome avec fusion FGFR2 (pémigatinib, futibatinib).",
+"Imatinib":"LMC, LAL Ph+, GIST (adjuvant et métastatique), dermatofibrosarcome, syndromes hyperéosinophiliques.",
+"Dasatinib":"LMC, LAL Ph+.",
+"Nilotinib, bosutinib, asciminib":"LMC.",
+"Ponatinib":"LMC résistante ou T315I, LAL Ph+.",
+"Avapritinib":"GIST PDGFRA D842V, mastocytose systémique.",
+"Riprétinib":"GIST en 4ᵉ ligne.",
+"Ibrutinib":"LLC, lymphome du manteau, Waldenström, GVH chronique.",
+"Zanubrutinib":"LLC, Waldenström, lymphome de la zone marginale, manteau, folliculaire (avec obinutuzumab).",
+"Acalabrutinib, pirtobrutinib":"LLC, lymphome du manteau.",
+"Vénétoclax":"LLC (avec obinutuzumab ou ibrutinib), LAM du sujet non éligible à l'intensif (avec azacitidine).",
+"Ruxolitinib":"Myélofibrose, polyglobulie, GVH aiguë et chronique corticorésistante.",
+"Fédratinib, momélotinib":"Myélofibrose (momélotinib si anémie).",
+"Midostaurine, giltéritinib, quizartinib":"LAM FLT3 mutée (induction, rechute) ; mastocytose systémique (midostaurine).",
+"Ivosidénib":"LAM IDH1 mutée (avec azacitidine), cholangiocarcinome IDH1 muté.",
+"Lénalidomide, pomalidomide, thalidomide":"Myélome (induction, maintenance, rechute), SMD del(5q), lymphomes.",
+"Bortézomib, carfilzomib":"Myélome, lymphome du manteau, amylose AL (bortézomib).",
+"Rituximab, obinutuzumab":"Lymphomes B, LLC ; hors oncologie : vascularites, PR, maladies auto-immunes.",
+"Daratumumab, isatuximab":"Myélome (toutes lignes), amylose AL (daratumumab).",
+"Bispécifiques engageurs de lymphocytes T":"Myélome (anti-BCMA, anti-GPRC5D), lymphomes B (anti-CD20), LAL B (blinatumomab), cancer bronchique à petites cellules (tarlatamab).",
+"Sacituzumab govitécan":"Sein triple négatif et RH+/HER2- métastatique.",
+"Enfortumab védotine":"Carcinome urothélial (avec pembrolizumab).",
+"Brentuximab védotine":"Lymphome de Hodgkin CD30+, lymphomes T anaplasiques, mycosis fongoïde.",
+"Anti-PD-1, anti-PD-L1, anti-CTLA-4":"Mélanome, poumon, rein, vessie, ORL, CHC, œsophage et estomac, col, endomètre, sein triple négatif, colorectal MSI, Hodgkin ; souvent en périopératoire (néoadjuvant ou adjuvant)."
+};
+
+D.forEach(d=>{
+  if(!d.src){d.src=d.v==='p'?(d.lit.some(l=>['1','2','3','4','5'].includes(l[0]))?'rev':'p'):'fda';d.ver=d.v==='v';}
+  if(!d.ind&&IND[d.n])d.ind=IND[d.n];
+});
+D.push(...D_NEW);
+
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const RL={1:"Revue systématique neurochirurgicale (Neurosurgery 2026)",2:"Revue chirurgie mammaire (Curr Oncol 2025)",3:"Revue anesthésie (Anesth Analg 2025)",4:"Revue urologique française (Prog Urol 2011)",5:"Revue LMC périopératoire (Front Oncol 2026)",6:"Notice FDA / RCP",7:"Reco française : TNCD, cancer colorectal métastatique (2024)",8:"Reco française : INCa/HAS, déficit en DPD (2018, actualisée 2023)",9:"Reco française : HAS, transfusion de globules rouges (2014)",10:"Reco française : HAS, transfusion de plaquettes (2015)",11:"Reco européenne : ESC, cardio-oncologie (2022)",12:"Reco européenne : EBMT/EHA, cellules CAR-T (2022)",13:"Reco européenne : ENETS, syndrome carcinoïde (2022)",14:"Reco européenne : ESE/ENSAT, corticosurrénalome (2018)",15:"Reco européenne (britannique) : AAGBI/SfE, glucocorticoïdes périopératoires (2020)",16:"Reco française : SFSCMFCO, ostéonécrose des mâchoires",17:"Reco européenne : ESMO estomac (FLOT) et protocoles FLOT4/RAMSES",18:"Revue européenne (britannique) : implications anesthésiques des chimiothérapies (CEACCP 2012)",19:"Revue européenne : Eur J Anaesthesiol 2005",20:"RCP (ANSM/EMA) et fiches INCa",21:"Méta-analyse américaine : crise carcinoïde (Cancers 2022)",22:"Série de cas américaine : témozolomide et lomustine (J Neurosurg Case Lessons 2023)",23:"Reco britannique (CSM/MHRA) : tamoxifène et TEV, via source secondaire",24:"Série rétrospective canadienne : bléomycine et FiO₂ (Can J Anaesth)"};
+const refLink=t=>esc(t).replace(/\[(\d+)\]/g,(m,n)=>`<a class="ref" href="#ref${n}" title="${RL[n]}">[${n}]</a>`);
+const SRC={rfr:['b-rfr','Reco française'],reu:['b-reu','Reco européenne'],rcp:['b-rcp','RCP (UE)'],fda:['b-fda','Notice FDA'],rev:['b-rev','Revue / essai'],p:['b-p','Pragmatique']};
+const OFFICIAL=['rfr','reu','rcp','fda'];
+const rb={3:['r3','Hémorragie / cicatrisation : risque élevé'],2:['r2','Risque modéré'],1:['r1','Risque faible']};
+
+function timeline(d,big){
+  let h='<div class="axis"></div>';
+  if(d.k==='none'){h+=`<div class="seg cont" style="left:${x(-14)};width:calc(${x(14)} - ${x(-14)})"></div>`}
+  else{
+    if(d.sp&&d.sp>d.s)h+=`<div class="seg stop2" style="left:${x(-d.sp)};width:calc(${x(-d.s)} - ${x(-d.sp)})"></div>`;
+    const cl=d.k==='cycle'?'cyc':'stop';
+    if(d.s>0)h+=`<div class="seg ${cl}" style="left:${x(-d.s)};width:calc(${x(0)} - ${x(-d.s)})"></div>`;
+    if(d.r>0)h+=`<div class="seg res" style="left:${x(0)};width:calc(${x(d.r)} - ${x(0)})"></div>`;
+    if(d.rp&&d.rp>d.r)h+=`<div class="seg res" style="opacity:.35;left:${x(d.r)};width:calc(${x(d.rp)} - ${x(d.r)})"></div>`;
+  }
+  h+=`<div class="j0" style="left:${x(0)}"></div>`;
+  if(big){[-56,-42,-28,-14,0,14,28,42].forEach(t=>h+=`<span class="tick" style="left:${x(t)}">${t===0?'J0':(t<0?'J'+t:'J+'+t)}</span>`)}
+  else if(d.k!=='none'){
+    const a=d.sp&&d.sp>d.s?d.sp:d.s, b=d.rp&&d.rp>d.r?d.rp:d.r;
+    if(a>0)h+=`<span class="tick" style="left:${x(-a)}">J-${a}</span>`;
+    if(b>0)h+=`<span class="tick" style="left:${x(b)}">J+${b}</span>`;
+  } else h+=`<span class="tick" style="left:${x(0)}">J0</span>`;
+  return h;
+}
+document.getElementById('bigScale').innerHTML=timeline({k:'hold',s:28,sp:42,r:28},true);
+
+function drugHTML(d){
+  const [vc,vl]=SRC[d.src],[rc,rl]=rb[d.risk];const bil=B[d.n]||d.bil;
+  const lit=d.lit.length?`<ul>${d.lit.map(([r,t])=>`<li><span class="src">${RL[r]}</span> <a class="ref" href="#ref${r}">[${r}]</a> : ${esc((r==='6'||r==='20')?t.replace(/^(Notice( FDA)?|RCP) : /,''):t)}</li>`).join('')}</ul>`:'<p>Pas de recommandation ni de donnée périopératoire spécifique retrouvée : délai pragmatique, fondé sur la demi-vie, le cycle d’administration et le profil de toxicité.</p>';
+  return `<details class="drug" data-hi="${d.risk===3?1:0}" data-lbl="${OFFICIAL.includes(d.src)?1:0}" data-txt="${esc([d.n,d.b,d.t,d.ae,d.note,d.pk,C[d.c].n,bil||'',d.ind||''].join(' ').toLowerCase())}">
+<summary>
+  <div class="sname"><b>${esc(d.n)}</b><small>${esc(d.b)}</small></div>
+  <div><span class="lbl">Dernière prise</span><span class="sstop">${refLink(d.stop)}</span></div>
+  <div><span class="lbl">Reprise</span><span class="sres">${esc(d.res)}</span></div>
+  <div class="tlcell"><div class="tl" role="img" aria-label="Arrêt ${esc(d.stop)} ; reprise ${esc(d.res)}">${timeline(d)}</div></div>
+</summary>
+<div class="body">
+  <div class="wide"><span class="badge ${vc}">Délai : ${vl}${d.ver?' (vérifiée)':''}</span><span class="badge ${rc}">${rl}</span></div>
+  ${d.ind?`<div class="wide ind"><h4>Indications principales</h4><p>${esc(d.ind)}</p></div>`:''}
+  ${bil?`<div class="wide bil"><h4>Bilan et précautions avant chirurgie${d.bs?` · ${SRC[d.bs][1]}`:''}</h4><p>${esc(bil)}</p></div>`:''}
+  <div><h4>Cible / mécanisme</h4><p>${esc(d.t)}</p></div>
+  <div><h4>Administration</h4><p>${esc(d.a)}</p></div>
+  <div><h4>PK / PD</h4><p>${esc(d.pk)}</p></div>
+  <div><h4>Effets indésirables pertinents</h4><p>${esc(d.ae)}</p></div>
+  ${d.note?`<div><h4>Points périopératoires</h4><p>${esc(d.note)}</p></div>`:''}
+  <div class="wide lit"><h4>Confrontation à la littérature</h4>${lit}</div>
+</div>
+</details>`;
+}
+
+const list=document.getElementById('list');
+list.innerHTML=Object.entries(FAM).map(([f,fn])=>{
+  const cls=Object.entries(C).filter(([id,c])=>c.f===f);
+  return `<h2 class="famh" data-f="${f}">${esc(fn)}</h2>`+cls.map(([id,c])=>{
+  const ds=D.filter(d=>d.c===id);
+  return `<details class="cls" data-c="${id}" data-f="${f}">
+<summary><span class="cn">${esc(c.n)}</span><span class="cc" data-n="${ds.length}">${ds.length} ${ds.length>1?'entrées':'entrée'}</span><span class="cr">${esc(c.r)}</span></summary>
+<p class="cdesc">${refLink(c.d)}</p>
+${ds.map(drugHTML).join('')}
+</details>`}).join('')}).join('');
+
+const q=document.getElementById('q'),hi=document.getElementById('onlyHi'),lb=document.getElementById('onlyLbl'),cnt=document.getElementById('count'),empty=document.getElementById('empty');
+function filter(){
+  const s=q.value.trim().toLowerCase(),active=!!(s||hi.checked||lb.checked);let total=0;const counts={};
+  document.querySelectorAll('details.cls').forEach(cl=>{
+    let n=0;
+    cl.querySelectorAll('details.drug').forEach(dr=>{
+      const ok=(!s||dr.dataset.txt.includes(s))&&(!hi.checked||dr.dataset.hi==='1')&&(!lb.checked||dr.dataset.lbl==='1');
+      dr.classList.toggle('hidden',!ok); if(ok)n++;
+    });
+    const famOk=!curF||cl.dataset.f===curF; if(!famOk)n=0;
+    cl.classList.toggle('hidden',n===0); counts[cl.dataset.f]=(counts[cl.dataset.f]||0)+n;
+    const cc=cl.querySelector('.cc'); cc.textContent=active?`${n} / ${cc.dataset.n}`:`${cc.dataset.n} ${cc.dataset.n>1?'entrées':'entrée'}`;
+    if(active&&n>0)cl.open=true;
+    total+=n;
+  });
+  document.querySelectorAll('h2.famh').forEach(h=>h.classList.toggle('hidden',!counts[h.dataset.f]));
+  cnt.textContent=total+(total>1?' molécules ou groupes':' molécule ou groupe');
+  empty.classList.toggle('hidden',total>0);
+}
+let curF='';
+document.querySelectorAll('.fam button').forEach(b=>b.addEventListener('click',()=>{curF=b.dataset.f;document.querySelectorAll('.fam button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));filter();}));
+[q,hi,lb].forEach(el=>el.addEventListener('input',filter));
+document.getElementById('openAll').addEventListener('click',()=>document.querySelectorAll('details.cls:not(.hidden)').forEach(d=>d.open=true));
+document.getElementById('closeAll').addEventListener('click',()=>document.querySelectorAll('details.cls,details.drug').forEach(d=>d.open=false));
+document.querySelectorAll('a.ref').forEach(a=>a.addEventListener('click',e=>e.stopPropagation()));
+filter();
+</script>
+<!-- Portail SAR Bordeaux : bouton de retour (visible seulement si l'appli a été ouverte depuis le portail) -->
+<script>
+(function(){
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get('portail')==='1'){ sessionStorage.setItem('sarPortail','1'); q.delete('portail');
+      history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash); }
+    if(sessionStorage.getItem('sarPortail')!=='1') return;
+  }catch(e){ return; }
+  function add(){
+    var a=document.createElement('a'); a.href='/'; a.id='sar-portail-btn';
+    a.setAttribute('aria-label','Retour au portail'); a.textContent='⌂';
+    a.style.cssText='position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:40;width:42px;height:42px;border-radius:50%;background:#13293D;color:#fff;display:flex;align-items:center;justify-content:center;font:22px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3);opacity:.9';
+    document.body.appendChild(a);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',add); else add();
+})();
+</script>
+</body>
+</html>
