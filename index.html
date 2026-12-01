@@ -143,11 +143,20 @@ footer p{margin:6px 0}
 }
 @media print{.controls{position:static}details.cls,details.drug{break-inside:avoid}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.brandrow{display:flex;gap:10px;align-items:center;margin:0 0 14px}
+.brandrow img{width:52px;height:52px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.brand-footer{display:flex;justify-content:center;gap:16px;margin:26px 0 6px}
+.brand-footer img{width:84px;height:84px;border-radius:18px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:6px}
+.why{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px}
+.why h4{margin-top:0}
+.why p{margin:0}
+.sumwhy{display:block;color:var(--muted);font-size:.86em;margin-top:3px;font-style:italic}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
+  <div class="brandrow"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli"></div>
   <h1>Traitements anticancéreux et chirurgie</h1>
   <p class="lede">Thérapies ciblées, chimiothérapies cytotoxiques, hormonothérapies et autres traitements systémiques : dernière prise avant l'intervention (J-x) et délai de reprise (J+x), J0 étant le jour de la chirurgie. Chaque classe et chaque molécule se déplie pour afficher indications, bilan préopératoire, PK/PD, effets indésirables et confrontation à la littérature. Toute interruption se décide avec l'oncologue ou l'hématologue référent.</p>
 </header>
@@ -238,8 +247,9 @@ footer p{margin:6px 0}
 <footer>
   <p><b>Gestes mineurs</b> (PAC, biopsie, extraction dentaire) : délais plus courts souvent pratiqués, sans consensus. Les notices du cabozantinib et du lenvatinib incluent explicitement la chirurgie dentaire ; sous anti-résorptifs osseux, avis de chirurgie orale.</p>
   <p><b>Reprise</b> : toujours conditionnée à une cicatrisation satisfaisante, à la reprise du transit (formes orales) et à l'absence de complication. Les notices précisent que la sécurité d'une reprise après complication cicatricielle n'est pas établie.</p>
-  <p>Version du 1er décembre 2026. Les AMM et disponibilités en France évoluent : vérifier le RCP en vigueur (base de données publique des médicaments) avant toute décision.</p>
+  <p>Version 1.1 du 01/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a>. Les AMM et disponibilités en France évoluent : vérifier le RCP en vigueur (base de données publique des médicaments) avant toute décision.</p>
 </footer>
+<div class="brand-footer"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli"></div>
 </div>
 
 <script>
@@ -628,10 +638,162 @@ function timeline(d,big){
 }
 document.getElementById('bigScale').innerHTML=timeline({k:'hold',s:28,sp:42,r:28},true);
 
+// Pourquoi ce délai (ou cette poursuite) : raison clinique de l'interruption, molécule par molécule.
+const W={
+// --- Anti-VEGF anticorps
+"Bévacizumab":"Le VEGF est indispensable à la néo-angiogenèse de la cicatrisation. Le bloquer expose à la désunion de plaie, au lâchage d'anastomose, à la perforation digestive, aux fistules et aux hémorragies, sans anomalie du bilan d'hémostase. La demi-vie longue (≈ 20 j) impose d'attendre environ 2 demi-vies pour que l'effet s'estompe, et la reprise est différée car le même mécanisme gênerait la cicatrisation en cours.",
+"Aflibercept IV":"Même mécanisme que le bévacizumab (piégeage du VEGF) : défaut de cicatrisation, perforation, fistule et hémorragie. Demi-vie plus courte (≈ 6 j), d'où un délai de 4 semaines plutôt que 5–6.",
+"Ramucirumab":"Le blocage du VEGFR-2 freine l'angiogenèse nécessaire à la cicatrisation : désunion, perforation, hémorragie. Chez le cirrhotique, risque supplémentaire de décompensation (ascite, encéphalopathie) après chirurgie.",
+// --- ITK anti-VEGFR
+"Sunitinib":"Inhibition du VEGFR : mêmes complications cicatricielles et hémorragiques que les anticorps anti-VEGF. La durée d'arrêt suit la demi-vie : sunitinib et son métabolite actif ont des demi-vies longues (jusqu'à 4 jours), d'où ≥ 3 semaines. S'y ajoutent HTA, dysfonction VG et hypothyroïdie à dépister.",
+"Sorafénib":"Anti-VEGFR : risque de défaut de cicatrisation et d'hémorragie. Demi-vie de 1 à 2 jours, d'où un arrêt d'environ 10 jours.",
+"Pazopanib":"Anti-VEGFR : risque cicatriciel et hémorragique, plus HTA et hépatotoxicité. Demi-vie ≈ 31 h, d'où un arrêt d'une semaine.",
+"Axitinib":"Anti-VEGFR très sélectif, mais de demi-vie très courte (2–6 h) : l'effet anti-angiogénique disparaît en 1 à 2 jours, d'où un arrêt bref. La reprise reste différée pour ne pas gêner la cicatrisation.",
+"Cabozantinib":"Anti-VEGFR et anti-MET : perforations, fistules, hémorragies et ostéonécrose de la mâchoire décrites. Demi-vie longue (≈ 4 j), d'où ≥ 3 semaines, y compris avant une chirurgie dentaire.",
+"Lenvatinib":"Anti-VEGFR puissant : défaut de cicatrisation, perforation, fistule, hémorragie, HTA sévère. Demi-vie ≈ 28 h, d'où ≥ 7 jours, y compris avant des soins dentaires invasifs (ostéonécrose de la mâchoire).",
+"Régorafénib":"Anti-VEGFR : défaut de cicatrisation, hémorragie et hépatotoxicité. Ses métabolites actifs ont une demi-vie prolongée, d'où un arrêt de 2 semaines.",
+"Tivozanib":"Anti-VEGFR de demi-vie très longue (≈ 4–5 jours) : il faut plus de 3 semaines pour éliminer le produit, d'où J-24.",
+"Fruquintinib":"Anti-VEGFR : défaut de cicatrisation, perforation et hémorragie. Demi-vie ≈ 42 h, d'où un arrêt de 2 semaines.",
+"Vandétanib":"Anti-VEGFR et anti-RET, avec une demi-vie exceptionnellement longue (≈ 19 jours) : un arrêt court ne réduit pas l'exposition, d'où une discussion d'arrêt de 3 à 4 semaines en l'absence de délai officiel. Il allonge aussi le QT : ECG et kaliémie avant les antiémétiques.",
+"Nintédanib":"Inhibe aussi le VEGFR (en plus du PDGFR et du FGFR) : risque théorique de défaut de cicatrisation et risque hémorragique décrit. Délai fixé par analogie avec les autres anti-VEGFR, faute de donnée chirurgicale.",
+// --- Anti-EGFR anticorps
+"Cétuximab":"L'anti-EGFR n'agit pas sur l'hémostase. L'EGFR participe cependant à la réépithélialisation : toxicité cutanée (folliculite, fissures, paronychies) et cicatrisation cutanée possiblement ralentie. On place donc la chirurgie en fin d'intervalle, sans arrêt prolongé. Il provoque aussi une hypomagnésémie à corriger.",
+"Panitumumab":"Même logique que le cétuximab : pas d'effet hémostatique, mais une toxicité cutanée et une réépithélialisation ralentie. Chirurgie en fin d'intervalle ; hypomagnésémie fréquente à corriger.",
+"Amivantamab":"Anti-EGFR et anti-MET : toxicité cutanée et unguéale marquée, œdèmes, et risque thromboembolique accru (surtout avec le lazertinib). Programmer en fin d'intervalle et renforcer la thromboprophylaxie.",
+// --- Anti-EGFR ITK
+"Osimertinib":"Pas d'effet anti-angiogénique ni hémostatique. L'arrêt court vise à limiter diarrhée, déshydratation et toxicité épithéliale en période de jeûne, ainsi que le risque de pneumopathie interstitielle, et l'allongement du QT avec les antiémétiques. Demi-vie ≈ 48 h.",
+"Erlotinib, géfitinib":"Pas d'effet hémostatique. L'arrêt court évite diarrhée et déshydratation en période de jeûne et limite la toxicité cutanée et épithéliale. Le risque de pneumopathie interstitielle doit être connu en cas de dégradation respiratoire postopératoire.",
+"Afatinib, dacomitinib":"Diarrhée fréquente et parfois sévère (déshydratation, insuffisance rénale fonctionnelle en période de jeûne) et toxicité cutanée. Le dacomitinib a une demi-vie plus longue (≈ 70 h), d'où un arrêt jusqu'à J-7.",
+// --- ALK / ROS1 / NTRK
+"Alectinib":"Pas d'effet hémostatique ni cicatriciel démontré. L'arrêt court tient à la prise orale avec repas, au risque de bradycardie (à connaître à l'induction) et aux élévations de CPK et des transaminases.",
+"Brigatinib":"Arrêt court surtout pragmatique (prise orale). Point clé : à la reprise après une interruption de 14 jours ou plus, des événements pulmonaires précoces (pneumopathie) surviennent, d'où la reprise à dose réduite de 90 mg pendant 7 jours.",
+"Lorlatinib":"Pas d'effet hémostatique. Inducteur du CYP3A4 (effet réduit du midazolam et de certains opioïdes), une dyslipidémie et des effets neuro-psychiques (confusion, troubles de l'humeur) qui peuvent brouiller l'évaluation postopératoire. D'où un arrêt court.",
+"Crizotinib":"Arrêt court pragmatique : bradycardie et allongement du QT (vigilance avec les antiémétiques et à l'induction), troubles visuels et hépatotoxicité.",
+"Entrectinib, larotrectinib":"Demi-vies courtes et pas d'effet hémostatique : un arrêt de 1 à 3 jours suffit. Il est surtout lié à la prise orale et aux effets neurologiques (vertiges, troubles cognitifs) de l'entrectinib.",
+// --- BRAF / MEK
+"Dabrafénib + tramétinib":"Le dabrafénib provoque des épisodes fébriles qui peuvent faire évoquer à tort une infection postopératoire. Le tramétinib (inhibiteur de MEK, demi-vie ≈ 4 jours) expose à une dysfonction VG et à des hémorragies. D'où un arrêt de 3 à 7 jours.",
+"Encorafénib + binimétinib":"Hémorragies et dysfonction VG décrites (inhibiteur de MEK), allongement du QT. Demi-vies courtes, d'où un arrêt de 2 à 3 jours.",
+"Vémurafénib + cobimétinib":"Allongement du QT (vémurafénib), hémorragies et dysfonction VG (cobimétinib, demi-vie ≈ 2 jours), photosensibilité et toxicité cutanée. D'où un arrêt de 5 à 7 jours.",
+// --- HER2
+"Trastuzumab":"Aucun effet sur l'hémostase ni sur la cicatrisation n'est démontré. Arrêter n'apporte donc pas de bénéfice et risque de compromettre le traitement. Seul point à vérifier : la FEVG (cardiotoxicité).",
+"Pertuzumab (± trastuzumab)":"Le pertuzumab cause des diarrhées et des toxicités cutanées et muqueuses. Certaines équipes de chirurgie mammaire proposent environ 4 semaines d'intervalle avant une reconstruction, par prudence vis-à-vis de la cicatrisation, sur un faible niveau de preuve.",
+"Trastuzumab emtansine (T-DM1)":"Le DM1 est toxique pour les mégacaryocytes : thrombopénie fréquente, parfois sévère, avec hémorragies décrites. Il est aussi hépatotoxique. On opère donc en fin de cycle, après récupération plaquettaire, en contrôlant la numération et le bilan hépatique.",
+"Trastuzumab déruxtécan (T-DXd)":"Deux risques : la neutropénie (charge inhibitrice de topo-isomérase) et la pneumopathie interstitielle, potentiellement grave, qui doit être recherchée avant une anesthésie. Chirurgie en fin d'intervalle, hors nadir.",
+"Lapatinib, nératinib":"Pas d'effet hémostatique. Le nératinib provoque des diarrhées très fréquentes et le lapatinib une hépatotoxicité et un allongement du QT. Un arrêt court évite la déshydratation en période de jeûne ; la poursuite reste possible pour un geste mineur.",
+"Tucatinib":"Diarrhée et hépatotoxicité ; inhibiteur du CYP3A4 (interactions avec midazolam et opioïdes) ; élévation de la créatinine par inhibition de la sécrétion tubulaire, qui peut faire croire à tort à une insuffisance rénale. D'où un arrêt court.",
+// --- CDK4/6
+"Palbociclib":"Neutropénie fréquente (risque infectieux) et effet antiprolifératif pouvant ralentir la cicatrisation. La semaine d'arrêt du cycle (21 j sur 28) offre une fenêtre naturelle : on opère en fin de pause, NFS contrôlée.",
+"Ribociclib":"Neutropénie et allongement du QT (ECG et kaliémie avant les antiémétiques et l'induction), hépatotoxicité. D'où un arrêt d'une semaine.",
+"Abémaciclib":"Moins neutropéniant mais diarrhéogène, et associé à un excès de thromboses veineuses, d'où une thromboprophylaxie à soigner. L'arrêt d'une semaine limite ces deux risques.",
+// --- PARP
+"Olaparib":"Myélotoxicité (anémie surtout, plus rarement thrombopénie et neutropénie) et effet antiprolifératif sur la cicatrisation. Demi-vie ≈ 15 h, d'où un arrêt court.",
+"Rucaparib":"Mêmes risques que l'olaparib : anémie, thrombopénie, élévation des transaminases et de la créatinine. Arrêt court.",
+"Niraparib":"C'est l'anti-PARP le plus thrombopéniant, avec une demi-vie longue (≈ 36 h) : arrêt de 5 à 7 jours et contrôle des plaquettes avant le geste. Il peut aussi causer une HTA.",
+"Talazoparib":"Anémie et thrombopénie fréquentes ; élimination lente. D'où un arrêt jusqu'à une semaine avec NFS.",
+// --- PI3K / AKT / mTOR
+"Évérolimus":"L'inhibition de mTOR est antiproliférative et anti-angiogénique. Le défaut de cicatrisation est bien établi (lymphocèles, désunions, notamment en transplantation). S'y ajoutent stomatite, hyperglycémie et pneumopathie non infectieuse. Demi-vie ≈ 30 h, d'où ≥ 7 jours, et une reprise après cicatrisation.",
+"Temsirolimus":"Même mécanisme que l'évérolimus : défaut de cicatrisation, hyperglycémie, hyperlipidémie et pneumopathie. Administration hebdomadaire IV, d'où un arrêt de 7 à 10 jours.",
+"Alpélisib":"Le risque principal n'est ni hémorragique ni cicatriciel : l'inhibition de PI3Kα bloque la signalisation de l'insuline et provoque des hyperglycémies sévères, aggravées par le stress chirurgical et les corticoïdes, voire une acidocétose. D'où les deux options : poursuivre sous surveillance glycémique, ou arrêter si le jeûne ou la perturbation de l'alimentation sont prolongés.",
+"Capivasertib":"L'inhibition d'AKT expose aussi à des hyperglycémies. Divergence entre une approche par la demi-vie (arrêt de 2 jours) et une approche prudente de la cicatrisation, par analogie avec la voie mTOR (arrêt jusqu'à 4 semaines proposé par une revue mammaire).",
+// --- KRAS / MET / RET / FGFR
+"Sotorasib, adagrasib":"Pas d'effet hémostatique. Hépatotoxicité (sotorasib), troubles digestifs et allongement du QT (adagrasib, également inhibiteur du CYP3A4). Arrêt court, surtout lié à la prise orale et aux interactions.",
+"Capmatinib, tépotinib":"Œdèmes périphériques, hépatotoxicité et rares pneumopathies interstitielles. Pas d'effet hémostatique : un arrêt court suffit.",
+"Selpercatinib":"La notice signale un défaut de cicatrisation (effet anti-VEGFR résiduel) et recommande d'arrêter au moins 7 jours avant une chirurgie programmée. Il provoque aussi HTA, allongement du QT, hémorragies et hépatotoxicité.",
+"Pralsétinib":"La notice signale un défaut de cicatrisation et recommande d'arrêter au moins 5 jours avant une chirurgie programmée. Hémorragies, HTA et pneumopathie interstitielle sont aussi décrites.",
+"Erdafitinib, pémigatinib, futibatinib":"Pas d'effet hémostatique. L'hyperphosphatémie (inhibition du FGFR) et le décollement séreux rétinien sont à connaître. Arrêt court, d'autant plus long que la demi-vie l'est (erdafitinib ≈ 2 j).",
+// --- BCR-ABL / KIT
+"Imatinib":"Effet hémostatique négligeable. L'arrêt de 1 à 2 jours est pragmatique : prise orale, rétention hydrique et œdèmes. Dans les GIST, on le poursuit souvent jusqu'à la veille pour éviter une progression.",
+"Dasatinib":"Il altère la fonction plaquettaire en plus de causer des thrombopénies : hémorragies (digestives notamment) décrites même à numération correcte. Il donne aussi des épanchements pleuraux. D'où un arrêt de 2 jours avec contrôle des plaquettes.",
+"Nilotinib, bosutinib, asciminib":"Pas d'effet hémostatique majeur. Allongement du QT et hyperglycémie (nilotinib), diarrhée et hépatotoxicité (bosutinib). Un arrêt court suffit.",
+"Ponatinib":"Événements artériels occlusifs, HTA, hépatotoxicité et défaut de cicatrisation mentionné dans la notice (arrêt d'au moins une semaine avant une chirurgie majeure). Reprise après cicatrisation.",
+"Avapritinib":"Il expose à des hémorragies intracrâniennes : on l'interrompt avant le geste et on ne le reprend qu'une fois l'hémostase et la stabilité neurologique acquises. Effets cognitifs possibles.",
+"Riprétinib":"La notice signale un défaut de cicatrisation et recommande un arrêt d'au moins une semaine avant une chirurgie programmée. HTA et dysfonction cardiaque possibles.",
+// --- BTK / BCL-2
+"Ibrutinib":"Les inhibiteurs de BTK bloquent l'activation plaquettaire par le collagène (voie GPVI) : risque hémorragique réel avec des plaquettes normales. L'effet disparaît en quelques jours, le temps du renouvellement plaquettaire, d'où un arrêt de 3 à 7 jours selon le risque du geste. L'ibrutinib favorise aussi la FA.",
+"Zanubrutinib":"Même effet antiplaquettaire que l'ibrutinib, d'où un arrêt de 3 à 7 jours selon le risque hémorragique du geste.",
+"Acalabrutinib, pirtobrutinib":"Même effet antiplaquettaire de classe, d'où un arrêt de 3 à 7 jours selon le risque hémorragique du geste.",
+"Vénétoclax":"Pas d'effet hémostatique propre. Il est neutropéniant et interagit fortement avec les inhibiteurs du CYP3A4 (azolés). À la reprise après une longue interruption, le risque de syndrome de lyse tumorale impose une nouvelle titration progressive.",
+// --- JAK / FLT3 / IDH
+"Ruxolitinib":"Pas d'effet hémostatique justifiant l'arrêt. Au contraire, l'arrêt brutal provoque un syndrome de sevrage : rebond des symptômes, splénomégalie et parfois état de choc inflammatoire. On le poursuit donc jusqu'au matin si possible et on le reprend vite, par sonde si besoin.",
+"Fédratinib, momélotinib":"Même risque de rebond à l'arrêt brutal que le ruxolitinib. Le fédratinib expose en outre à l'encéphalopathie de Wernicke : vérifier la thiamine et supplémenter, surtout si le jeûne se prolonge.",
+"Midostaurine, giltéritinib, quizartinib":"Leucémie active : l'enjeu est le contrôle de la maladie, d'où une décision avec l'hématologue. Allongement du QT (surtout quizartinib et giltéritinib), myélosuppression et syndrome de différenciation sont à connaître.",
+"Ivosidénib":"Allongement du QT (ECG, K⁺ et Mg²⁺ avant les antiémétiques) et syndrome de différenciation. Substrat du CYP3A4. D'où un arrêt de 5 à 7 jours.",
+// --- Myélome
+"Lénalidomide, pomalidomide, thalidomide":"Les IMiD multiplient le risque thromboembolique, surtout avec la dexaméthasone, et la chirurgie l'aggrave encore. On les interrompt donc et on ne les reprend qu'une fois le patient mobilisé, sous thromboprophylaxie. Ils causent aussi des cytopénies.",
+"Bortézomib, carfilzomib":"Thrombopénie cyclique transitoire (bortézomib), hypotension orthostatique et neuropathie, toxicité cardiaque et HTA (carfilzomib). On opère en dehors des jours d'injection, idéalement en fin de cycle quand les plaquettes remontent.",
+// --- Anticorps hématologiques
+"Rituximab, obinutuzumab":"Pas d'effet sur l'hémostase. La déplétion B prolongée et l'hypogammaglobulinémie augmentent le risque infectieux, et une réactivation VHB est possible. On opère en fin d'intervalle, à distance des réactions à la perfusion.",
+"Daratumumab, isatuximab":"Pas d'effet sur l'hémostase, donc pas d'arrêt. Point clé : le CD38 est présent sur les globules rouges, ce qui fausse la RAI (panagglutination). Prévenir l'EFS et faire le phénotype étendu avant toute transfusion.",
+"Bispécifiques engageurs de lymphocytes T":"Pendant l'escalade de dose, risque de syndrome de relargage cytokinique et de neurotoxicité (ICANS) : éviter la chirurgie dans cette phase. Ensuite, risque infectieux et neutropénie. Après une interruption prolongée, il faut réescalader la dose.",
+// --- ADC
+"Sacituzumab govitécan":"La charge SN-38 provoque une neutropénie sévère et des diarrhées, plus marquées en cas de déficit en UGT1A1. Un délai d'environ 4 semaines permet la récupération hématologique et digestive.",
+"Enfortumab védotine":"Hyperglycémies parfois sévères (jusqu'à l'acidocétose), réactions cutanées graves et neuropathie. Opérer en fin de cycle et contrôler la glycémie.",
+"Brentuximab védotine":"Neuropathie périphérique et neutropénie (MMAE). Opérer en fin de cycle, hors nadir.",
+// --- Immunothérapie
+"Anti-PD-1, anti-PD-L1, anti-CTLA-4":"Ni effet hémostatique ni défaut de cicatrisation démontré : on poursuit. Le vrai risque est une toxicité immune méconnue (insuffisance surrénale ou hypophysaire, thyroïdite, myocardite, pneumopathie, colite). Dépister avant l'anesthésie : cortisol, TSH, troponine si symptômes.",
+// --- Anthracyclines
+"Doxorubicine, épirubicine":"Myélosuppression avec nadir vers J10–J14 (infection, mucite) : on opère en fin d'intervalle, neutropénie corrigée. La cardiotoxicité cumulative (FEVG) doit être connue avant l'anesthésie.",
+"Daunorubicine, idarubicine, mitoxantrone":"Leucémie aiguë traitée par induction intensive : aplasie profonde attendue. La chirurgie est le plus souvent imposée par une urgence, en coordination avec l'hématologue. Cardiotoxicité à évaluer.",
+// --- Alkylants
+"Cyclophosphamide":"Myélosuppression (nadir vers J8–J14), cystite hémorragique, SIADH à forte dose. Il diminue aussi l'activité de la pseudocholinestérase plasmatique, ce qui peut prolonger l'effet de la succinylcholine.",
+"Ifosfamide":"Encéphalopathie, tubulopathie (syndrome de Fanconi, hypokaliémie, hypophosphatémie), cystite hémorragique et myélosuppression. Opérer en fin d'intervalle, ionogramme et fonction rénale vérifiés.",
+"Melphalan, busulfan":"Utilisés en conditionnement de greffe : aplasie profonde et mucite sévère. Le busulfan expose aussi aux convulsions et au syndrome d'obstruction sinusoïdale hépatique. Décision avec l'hématologue.",
+"Bendamustine":"Lymphopénie T profonde et prolongée (infections opportunistes) et myélosuppression. Opérer en fin d'intervalle, hors nadir.",
+"Dacarbazine":"Myélosuppression et nausées importantes ; rares atteintes hépatiques veino-occlusives. Opérer en fin d'intervalle, hors nadir.",
+// --- Neuro-oncologie
+"Témozolomide":"Thrombopénie et neutropénie avec un nadir vers J21–J28, plus lymphopénie (risque de pneumocystose en phase concomitante). En neurochirurgie, les plaquettes doivent être ≥ 100 G/L. On opère donc en fin de cycle, après récupération.",
+"Lomustine (CCNU)":"Myélosuppression tardive et prolongée (nadir vers 4–6 semaines), surtout thrombopénique. Il faut attendre la récupération, d'où un délai long avant une neurochirurgie qui exige des plaquettes ≥ 100 G/L.",
+"Carmustine (BCNU IV, implants)":"Après implants intracérébraux (Gliadel®) : œdème cérébral, convulsions, fuite de LCR et défaut de cicatrisation du site opératoire, à anticiper en cas de reprise. Forme IV : toxicité pulmonaire retardée (fibrose), d'où une FiO₂ minimale.",
+"Procarbazine":"C'est un inhibiteur de la monoamine oxydase. Risque de crise hypertensive avec les sympathomimétiques indirects (éphédrine) et de syndrome sérotoninergique avec certains opioïdes (tramadol, péthidine) et antiémétiques. D'où l'intérêt d'opérer à distance de la période de prise.",
+// --- Platines
+"Cisplatine":"Néphrotoxicité, hypomagnésémie, ototoxicité, neuropathie et myélosuppression. Avant une chirurgie majeure, un intervalle de 4 à 6 semaines (logique du TNCD) permet la récupération rénale, électrolytique et hématologique.",
+"Carboplatine":"Myélosuppression, surtout thrombopénique (nadir vers J14–J21). Opérer en fin d'intervalle, plaquettes récupérées.",
+"Oxaliplatine":"Il provoque une atteinte vasculaire hépatique (syndrome d'obstruction sinusoïdale, « foie bleu ») qui augmente saignement et insuffisance hépatique après hépatectomie. S'y ajoutent une thrombopénie, parfois par hypersplénisme, et une neuropathie. D'où les 4 à 6 semaines du TNCD avant une chirurgie majeure.",
+// --- Antimétabolites
+"5-FU, capécitabine":"Mucite, diarrhée et syndrome main-pied qui fragilisent le patient en période de jeûne ; rarement vasospasme coronaire. En association (FOLFOX, FOLFIRI), c'est le délai du protocole qui prime. Capécitabine : interaction avec les AVK. Déficit en DPD à connaître.",
+"Méthotrexate":"Haute dose : toxicité rénale, hépatique et muqueuse, aggravée par les médicaments qui retardent son élimination (AINS, IPP, pénicillines, cotrimoxazole), d'où une méthotrexatémie indétectable exigée. Faible dose (rhumatologie) : poursuite habituelle, car le risque de poussée l'emporte.",
+"Pémétrexed":"Myélosuppression et mucite. Les AINS réduisent sa clairance rénale (toxicité accrue) : à éviter en analgésie postopératoire autour d'une cure, surtout si la fonction rénale est altérée. Opérer en fin d'intervalle.",
+"Gemcitabine":"Myélosuppression, surtout thrombopénique, toxicité pulmonaire (pneumopathie), et rare microangiopathie thrombotique. Opérer en fin d'intervalle, hors nadir.",
+"Cytarabine, azacitidine, décitabine":"Hémopathie myéloïde : cytopénies profondes attendues (maladie et traitement). Délai et transfusions à décider avec l'hématologue.",
+"Fludarabine, cladribine, clofarabine":"Lymphopénie T profonde et durable (infections opportunistes) et myélosuppression. Les produits sanguins doivent être irradiés (risque de GVH transfusionnelle). Opérer en fin d'intervalle.",
+"Hydroxyurée":"Myélosuppression modérée et sans effet sur la cicatrisation : poursuite. Dans les néoplasies myéloprolifératives, l'arrêt exposerait à un rebond plaquettaire ou leucocytaire, donc thrombotique.",
+// --- Poisons du fuseau
+"Paclitaxel, docétaxel, nab-paclitaxel":"Neutropénie (nadir vers J7–J10), neuropathie et rétention hydrique (docétaxel). Opérer en fin d'intervalle, hors nadir. Dans le FLOT, c'est le délai du protocole (4–6 semaines) qui s'applique.",
+"Vincristine, vinblastine, vinorelbine":"La neuropathie autonome (constipation, iléus) des vinca-alcaloïdes, surtout la vincristine, majore le risque d'iléus postopératoire. Neutropénie pour la vinorelbine et la vinblastine. Opérer en fin d'intervalle.",
+"Éribuline":"Neutropénie fréquente et allongement du QT. Opérer en fin d'intervalle, NFS et ECG contrôlés.",
+// --- Topo-isomérases
+"Irinotécan":"Il provoque une stéatohépatite (« CASH ») qui augmente la morbi-mortalité après hépatectomie, d'où les 4 à 6 semaines du TNCD. Diarrhée retardée et neutropénie, majorées en cas de déficit en UGT1A1.",
+"Étoposide, topotécan":"Myélosuppression (neutropénie, thrombopénie avec le topotécan). Opérer en fin d'intervalle, hors nadir.",
+// --- Divers cytotoxiques
+"Bléomycine":"La toxicité pulmonaire est aggravée par une FiO₂ élevée et la surcharge hydrique, et ce risque persiste même longtemps après le traitement. Le délai compte moins que la conduite anesthésique : FiO₂ minimale pour une SpO₂ correcte, remplissage restrictif.",
+"Mitomycine C":"Myélosuppression tardive (nadir vers 4–6 semaines), microangiopathie thrombotique et toxicité pulmonaire. Opérer après récupération du nadir.",
+"Trabectédine":"Hépatotoxicité, neutropénie et rhabdomyolyse (CPK) ; administration sur voie centrale. Opérer en fin d'intervalle, bilan hépatique et CPK contrôlés.",
+"Asparaginase (pégaspargase, crisantaspase)":"Effondrement de la synthèse hépatique des protéines de coagulation (fibrinogène, antithrombine) : risque à la fois de thrombose et d'hémorragie. S'y ajoutent pancréatite, hépatotoxicité et hyperglycémie. Décision avec l'hématologue, avec fibrinogène et antithrombine dosés.",
+"Trioxyde d'arsenic + ATRA":"Leucémie aiguë promyélocytaire : coagulopathie (CIVD et fibrinolyse) au début de la maladie, allongement du QT par l'arsenic et syndrome de différenciation. Décision avec l'hématologue ; ECG, K⁺, Mg²⁺ et bilan de coagulation.",
+// --- Hormonothérapie sein
+"Tamoxifène":"Le tamoxifène multiplie par 2 à 3 le risque thromboembolique veineux, d'où la question d'un arrêt. Mais sa demi-vie est longue (environ 5 à 7 j, plus pour son métabolite actif) : un arrêt de quelques jours ne réduit pas l'exposition, et il faudrait plusieurs semaines. La recommandation britannique est donc de poursuivre sous thromboprophylaxie. L'arrêt se discute seulement si le risque thrombotique est très élevé ou en cas de lambeau microchirurgical (thrombose de l'anastomose).",
+"Inhibiteurs de l'aromatase":"Ils n'ont ni effet hémostatique ni effet thrombogène, contrairement au tamoxifène : il n'y a donc pas de raison générale de les arrêter. L'arrêt est seulement discuté pour la cicatrisation cutanée : les œstrogènes favorisent la réépithélialisation, la synthèse de collagène et l'angiogenèse, et leur privation profonde pourrait la ralentir. En reconstruction prothétique, un défaut de cicatrisation peut mener à l'exposition ou à la perte de la prothèse, d'où la proposition de certaines équipes d'un arrêt d'une semaine avant et de 3 semaines après. Le niveau de preuve est faible, et une interruption aussi brève n'a pas d'impact oncologique attendu sur un traitement prévu sur 5 à 10 ans.",
+"Fulvestrant, élacestrant":"Aucune donnée ne montre d'effet sur l'hémostase, la thrombose ou la cicatrisation. Le fulvestrant est une injection IM mensuelle de demi-vie très longue, donc un arrêt n'aurait pas d'effet à court terme. On poursuit de façon pragmatique.",
+// --- Prostate
+"Agonistes et antagonistes de la LH-RH":"Pas d'effet hémostatique ni cicatriciel. Les formes retard rendent l'arrêt inutile, et interrompre un agoniste exposerait à un effet « flare » (pic de testostérone) à la reprise. On poursuit. À noter : la suppression androgénique peut allonger le QT.",
+"Abiratérone + prednisone":"L'abiratérone bloque la synthèse du cortisol, que la prednisone associée compense. Arrêter la prednisone exposerait à une insuffisance surrénale et à un excès de minéralocorticoïdes (hypokaliémie, HTA, rétention hydrosodée). On poursuit les deux, avec une supplémentation en corticoïdes de stress.",
+"Enzalutamide, apalutamide, darolutamide":"Pas d'effet hémostatique. L'enzalutamide et l'apalutamide sont de puissants inducteurs du CYP3A4 (effet réduit du midazolam, du fentanyl et de l'oxycodone) et abaissent le seuil épileptogène. Le darolutamide interagit peu. On poursuit.",
+// --- Endocrinien
+"Analogues de la somatostatine":"Les arrêter expose à une crise carcinoïde à l'induction ou à la manipulation tumorale (hypotension, bronchospasme, flush). On les poursuit et on ajoute souvent de l'octréotide IV en périopératoire (ENETS).",
+"Mitotane":"Le mitotane détruit le cortex surrénalien (insuffisance surrénale iatrogène) et induit le métabolisme du cortisol. Sa demi-vie se compte en semaines, donc un arrêt n'aurait aucun effet à court terme. On poursuit, et la supplémentation en hydrocortisone de stress est indispensable, à dose plus élevée que d'habitude.",
+// --- Thérapies cellulaires
+"Cellules CAR-T":"Pendant les premières semaines : syndrome de relargage cytokinique, neurotoxicité (ICANS), cytopénies prolongées et hypogammaglobulinémie (risque infectieux élevé). Les produits sanguins doivent être irradiés. D'où l'intérêt d'éviter toute chirurgie programmée dans les 90 jours environ suivant la perfusion.",
+"Radiothérapie interne vectorisée (¹⁷⁷Lu)":"Le patient reste source de rayonnement pendant quelques jours (urines, radioprotection du personnel), et le traitement provoque une myélosuppression retardée (thrombopénie) et une toxicité rénale. Programmer avec la médecine nucléaire, hors période de radioprotection et hors nadir.",
+// --- Traitements associés
+"Corticothérapie au long cours":"La corticothérapie prolongée freine l'axe corticotrope. L'arrêter, ou ne pas couvrir le stress chirurgical, expose à une insuffisance surrénale aiguë (hypotension réfractaire). On poursuit et on supplémente en hydrocortisone selon le geste.",
+"Anti-résorptifs osseux":"Le risque d'ostéonécrose ne concerne que les gestes bucco-dentaires invasifs. Les bisphosphonates restent fixés à l'os des années, donc une fenêtre thérapeutique est inutile. Arrêter le dénosumab exposerait à des fractures vertébrales multiples par effet rebond. On poursuit."
+};
+const WT={"Tamoxifène":"Pourquoi poursuivre, et quand discuter un arrêt","Inhibiteurs de l'aromatase":"Pourquoi poursuivre, et pourquoi un arrêt est parfois discuté","Lapatinib, nératinib":"Poursuivre ou interrompre ?","Alpélisib":"Poursuivre ou interrompre ?","Capivasertib":"Pourquoi les avis divergent","Fulvestrant, élacestrant":"Pourquoi ne pas arrêter","Carmustine (BCNU IV, implants)":"Pourquoi anticiper"};
+const whyTitle=d=>WT[d.n]||(d.k==='none'?'Pourquoi ne pas arrêter':d.k==='cycle'?'Pourquoi ce délai':'Pourquoi interrompre');
 function drugHTML(d){
-  const [vc,vl]=SRC[d.src],[rc,rl]=rb[d.risk];const bil=B[d.n]||d.bil;
+  const [vc,vl]=SRC[d.src],[rc,rl]=rb[d.risk];const bil=B[d.n]||d.bil;const why=W[d.n]||'';
   const lit=d.lit.length?`<ul>${d.lit.map(([r,t])=>`<li><span class="src">${RL[r]}</span> <a class="ref" href="#ref${r}">[${r}]</a> : ${esc((r==='6'||r==='20')?t.replace(/^(Notice( FDA)?|RCP) : /,''):t)}</li>`).join('')}</ul>`:'<p>Pas de recommandation ni de donnée périopératoire spécifique retrouvée : délai pragmatique, fondé sur la demi-vie, le cycle d’administration et le profil de toxicité.</p>';
-  return `<details class="drug" data-hi="${d.risk===3?1:0}" data-lbl="${OFFICIAL.includes(d.src)?1:0}" data-txt="${esc([d.n,d.b,d.t,d.ae,d.note,d.pk,C[d.c].n,bil||'',d.ind||''].join(' ').toLowerCase())}">
+  return `<details class="drug" data-hi="${d.risk===3?1:0}" data-lbl="${OFFICIAL.includes(d.src)?1:0}" data-txt="${esc([d.n,d.b,d.t,d.ae,d.note,d.pk,C[d.c].n,bil||'',d.ind||'',why].join(' ').toLowerCase())}">
 <summary>
   <div class="sname"><b>${esc(d.n)}</b><small>${esc(d.b)}</small></div>
   <div><span class="lbl">Dernière prise</span><span class="sstop">${refLink(d.stop)}</span></div>
@@ -640,6 +802,7 @@ function drugHTML(d){
 </summary>
 <div class="body">
   <div class="wide"><span class="badge ${vc}">Délai : ${vl}${d.ver?' (vérifiée)':''}</span><span class="badge ${rc}">${rl}</span></div>
+  ${why?`<div class="wide why"><h4>${whyTitle(d)}</h4><p>${esc(why)}</p></div>`:''}
   ${d.ind?`<div class="wide ind"><h4>Indications principales</h4><p>${esc(d.ind)}</p></div>`:''}
   ${bil?`<div class="wide bil"><h4>Bilan et précautions avant chirurgie${d.bs?` · ${SRC[d.bs][1]}`:''}</h4><p>${esc(bil)}</p></div>`:''}
   <div><h4>Cible / mécanisme</h4><p>${esc(d.t)}</p></div>
@@ -706,6 +869,27 @@ filter();
     document.body.appendChild(a);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',add); else add();
+})();
+</script>
+<!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
+<script>
+(function(){
+  var APP_VERSION='1.1';
+  function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
+  function verifier(){
+    if(location.protocol==='file:') return;
+    try{ fetch('version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+      if(!j||!j.v||j.v===APP_VERSION||document.getElementById('sar-updbar')) return;
+      var b=document.createElement('div'); b.id='sar-updbar';
+      b.style.cssText='position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:50;background:#13293D;color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 4px 16px rgba(0,0,0,.3);font:14px/1.3 system-ui,sans-serif';
+      var s=document.createElement('span'); s.textContent='Nouvelle version disponible'+(j.date?' (du '+j.date+')':'');
+      var k=document.createElement('button'); k.type='button'; k.textContent='Mettre à jour';
+      k.style.cssText='margin-left:auto;background:#fff;color:#13293D;border:0;border-radius:8px;padding:6px 10px;font:inherit;font-weight:700';
+      k.onclick=function(){recharger(j.v);}; b.appendChild(s); b.appendChild(k); document.body.appendChild(b);
+    }).catch(function(){}); }catch(e){}
+  }
+  verifier(); document.addEventListener('visibilitychange',function(){ if(!document.hidden) verifier(); });
 })();
 </script>
 </body>
