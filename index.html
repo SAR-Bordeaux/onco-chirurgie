@@ -892,5 +892,6 @@ filter();
   verifier(); document.addEventListener('visibilitychange',function(){ if(!document.hidden) verifier(); });
 })();
 </script>
+<script>/* Mode hors ligne */ if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }</script>
 </body>
 </html>
